@@ -12,26 +12,23 @@ Je nach Raspberry-Pi-Modell und Anwendungsfall werden unterschiedliche Systeme u
 
 .. note::
 
-    Derzeit ist das 3,5-Zoll-Display nur mit Raspberry Pi 4 und Raspberry Pi 5 kompatibel. Für Raspberry Pi 3B, 3B+ und Zero 2W wird die Verwendung mit diesem Display nicht empfohlen, da die Installation des Touchscreen-Treibers zu Fehlfunktionen führen kann.
+    Der einheitliche Treiber (v1.0.10) unterstützt Raspberry Pi 5, 4B, 3B / 3B+ und Zero 2 W. Unterstützt und geprüft sind:
 
     * Für **Raspberry Pi OS**:
 
-      - Trixie Desktop (64-bit) (veröffentlicht: 04.12.2025)
-      - Bookworm Desktop (64-bit) (veröffentlicht: 24.11.2025, 13.05.2025, 06.05.2025)
-
-        Nach der Treiberinstallation unter Bookworm müssen Sie ``startx`` ausführen, um die Desktop-Oberfläche zu starten.
+      - Trixie Desktop (64-bit), Kernel 6.18.50
+      - Trixie Lite (64-bit, ohne Desktop), Kernel 6.18.50
+      - Bookworm Desktop (64-bit), Kernel 6.12.109
 
     * Für **Ubuntu**:
 
-      - |link_ubuntu_2404| (nur für Raspberry Pi 4)
+      - Ubuntu 26.10 for Raspberry Pi, Kernel 7.3.0-1003-raspi (unterstützt seit Treiber v1.0.8)
 
     * Für **Kali Linux**:
 
-      - |link_kali_202503|
+      - Kali Linux 2026.3 (X11-Desktop), Kernel 6.12.34
 
-    * Für **RetroPie**:
-
-      - |link_retropie| (nur für Raspberry Pi 4)
+    RetroPie wird vom aktuellen Treiber nicht unterstützt. Die vollständige Kompatibilitätsmatrix finden Sie unter :doc:`/compatible_os`.
 
 .. toctree::
     :maxdepth: 1

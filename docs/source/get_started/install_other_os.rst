@@ -4,10 +4,10 @@
 
 .. _install_other_os:
 
-Installation von Ubuntu / Kali Linux / RetroPie
+Installation von Ubuntu oder Kali Linux
 ================================================================
 
-In diesem Abschnitt wird erläutert, wie Sie **Ubuntu, Kali Linux oder RetroPie** mithilfe des Raspberry Pi Imager auf Ihrem Raspberry Pi installieren.
+In diesem Abschnitt wird erläutert, wie Sie **Ubuntu** oder **Kali Linux** mithilfe des Raspberry Pi Imager auf Ihrem Raspberry Pi installieren.
 
 Benötigte Komponenten
 ------------------------------
@@ -27,15 +27,11 @@ Unterstützte Betriebssysteme
 
 * **Ubuntu**
 
-  - |link_ubuntu_2404| (nur für Raspberry Pi 4)
+  - Ubuntu 26.10 for Raspberry Pi (Kernel 7.3.0-1003-raspi; unterstützt seit Treiber v1.0.8)
 
 * **Kali Linux**
 
-  - |link_kali_202503|
-
-* **RetroPie**
-
-  - |link_retropie| (nur für Raspberry Pi 4)
+  - Kali Linux 2026.3 for Raspberry Pi (X11-Desktop, Kernel 6.12.34)
 
 -------------------
 

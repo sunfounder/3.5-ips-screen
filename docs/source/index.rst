@@ -24,30 +24,32 @@
     :width: 500
 
 
-Der 3,5-Zoll 480×320 IPS-Touchscreen bietet große Betrachtungswinkel, satte 65K Farben und eine reaktionsschnelle Touchsteuerung. Entwickelt für den Raspberry Pi, wird er direkt über die GPIO-Leiste angeschlossen – ganz ohne zusätzliche Kabel – und unterstützt Raspberry Pi OS, Ubuntu, Kali Linux und RetroPie (Treiberinstallation erforderlich). Ideal für DIY-Projekte und kompakte Embedded-Anwendungen.
+Der 3,5-Zoll 480×320 IPS-Touchscreen bietet große Betrachtungswinkel, satte 65K Farben und eine reaktionsschnelle Touchsteuerung. Er wird direkt auf die 40-polige GPIO-Leiste des Raspberry Pi gesteckt – ohne zusätzliche Kabel – und läuft unter Raspberry Pi OS, Ubuntu und Kali Linux mit dem einheitlichen SunFounder-Treiber: ein Installationsbefehl, automatische Touch-Kalibrierung, Bildschirmrotation, integrierter Selbsttest und saubere Deinstallation. Er passt auf Raspberry Pi 5, 4B, 3B, 3B+ und Zero 2W und eignet sich als Zweitbildschirm am Desktop, als tragbares Terminal oder als Anzeige für DIY-Projekte.
 
 **Eigenschaften**
 
-* 320×480 Auflösung – Klare und detailreiche Darstellung für kompakte Projekte.
+* 320×480 Auflösung – Klare und detailreiche Darstellung für kompakte Projekte (im Querformat 480×320).
 * IPS-Technologie – Große Betrachtungswinkel mit lebendigen und präzisen Farben.
-* Hochgeschwindigkeits-SPI (bis zu 125 MHz, 50 FPS) – Flüssige und reaktionsschnelle Anzeige.
-* Resistiver Touch – Zuverlässige und präzise Touch-Eingabe.
-* 40-Pin-GPIO-Schnittstelle – Einfache und sichere Verbindung mit dem Raspberry Pi.
-* Breite Kompatibilität – Unterstützt Raspberry Pi 5, 4B, 3B/3B+ und Zero 2W.
-* Unterstützung mehrerer Betriebssysteme – Kompatibel mit Raspberry Pi OS, Ubuntu, Kali Linux und RetroPie (Treiberinstallation erforderlich und enthalten).
-* Perfekte Passform für Raspberry Pi – Kompaktes Design abgestimmt auf die Abmessungen des Raspberry Pi.
+* Hochgeschwindigkeits-SPI (bis zu 125 MHz) – Flüssige und reaktionsschnelle Anzeige.
+* Resistiver Touch – Einzelpunkt-Touch, zuverlässig und präzise.
+* 40-polige GPIO-Schnittstelle – Direkt aufgesteckt, ohne Verkabelung und ohne Zusatzkabel.
+* Breite Kompatibilität – Läuft mit Raspberry Pi 5, 4B, 3B, 3B+ und Zero 2W.
+* Mehrere Betriebssysteme – Raspberry Pi OS (Bookworm / Trixie), Ubuntu und Kali Linux.
+* Ein einziges Installationsskript – Es erkennt System und Kernel, installiert den passenden Treiber und die ``sf-tft``-Werkzeuge für Kalibrierung, Rotation, Selbsttest und Deinstallation.
+* Integrierte EDID – Der Bildschirm meldet sich beim System als SFN / MHS35-IPS mit einem 480×320@30-Modus und wird dadurch wie ein normaler Bildschirm erkannt.
 
 .. note::
 
-   Nach der Installation des 3,5''-IPS-Displaytreibers wird empfohlen, den HDMI-Monitor zu trennen.
+   Unter **Wayland** (Standard-Desktop von Raspberry Pi OS) arbeitet der 3,5''-Bildschirm als zweiter Ausgang – der HDMI-Monitor kann angeschlossen bleiben.
 
-   Wenn der HDMI-Monitor weiterhin angeschlossen bleibt, kann es zu einem schwarzen Bildschirm oder fehlender Anzeige kommen.
+   Auf reinen **X11**-Systemen (z. B. Kali) nutzt der Treiber den fbdev-Einzelbildschirmmodus; es kann immer nur eine Anzeige verwendet werden.
 
 .. toctree::
     :maxdepth: 2
     
     About this Kit <self>
     get_started/get_started
+    compatible_os
     hardware_introduction
     appendix/appendix
     faq

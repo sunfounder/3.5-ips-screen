@@ -2,7 +2,7 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
    
-.. _install_os:
+.. _install_rpi_os:
 
 Installation von Raspberry Pi OS
 ===================================
@@ -22,13 +22,16 @@ Unterstützte Modelle und OS-Versionen
 
   - Raspberry Pi 5
   - Raspberry Pi 4 Model B
+  - Raspberry Pi 3B / 3B+
+  - Raspberry Pi Zero 2 W
 
-* **Getestete kompatible OS-Versionen**:
+* **Geprüfte kompatible OS-Versionen**:
 
-  - **Trixie Desktop (64-bit)** (veröffentlicht: 04.12.2025)
-  - **Bookworm Desktop (64-bit)** (veröffentlicht: 24.11.2025, |link_bookwarm_250513|)
+  - **Trixie Desktop (64-bit)** (Kernel 6.18.50)
+  - **Trixie Lite (64-bit, ohne Desktop)** (Kernel 6.18.50)
+  - **Bookworm Desktop (64-bit)** (Kernel 6.12.109, |link_bookwarm_250513|)
 
-    Nach der Treiberinstallation unter Bookworm müssen Sie ``startx`` ausführen, um die Desktop-Oberfläche zu starten.
+    Empfohlen wird Trixie Desktop oder Lite. Bei einem Lite-Image zeigt der Bildschirm die Konsole; ein Desktop wird nicht gestartet, was zur Kontrolle der Installation ausreicht.
 
 Benötigte Komponenten
 ------------------------------

@@ -12,8 +12,9 @@ Benötigte Komponenten
 
 * **Raspberry Pi**
 
-  * **Kompatible Modelle**: Raspberry Pi 5, Raspberry Pi 4 Model B
-  * Andere Raspberry-Pi-Modelle werden nicht unterstützt.
+  * **Kompatible Modelle**: Raspberry Pi 5, Raspberry Pi 4 Model B, Raspberry Pi 3B / 3B+ und Raspberry Pi Zero 2 W
+  * Eine 40-polige GPIO-Stiftleiste ist erforderlich. Der Zero 2 W wird meist ohne Stiftleiste ausgeliefert, sie muss also zuerst aufgelötet werden.
+  * Andere Modelle (z. B. Raspberry Pi Zero, Pi 1 und Pi 2) werden nicht offiziell unterstützt. Siehe :doc:`/compatible_os`.
 
   .. image:: img/need_pi.jpg
 
@@ -22,9 +23,13 @@ Benötigte Komponenten
   Verschiedene Raspberry-Pi-Modelle benötigen unterschiedliche Netzteile.  
   Für maximale Stabilität wird empfohlen, ein offizielles Netzteil zu verwenden:
 
-  * **Raspberry Pi 5**: Empfohlen: **5V 5A USB-C-Netzteil** (offizielles 27W-Netzteil). Alternativ kann ein USB-C-Power-Delivery-(PD)-Ladegerät verwendet werden, sofern es ausreichend Strom liefert.
+  * **Raspberry Pi 5**: **5V 5A USB-C-Netzteil** (offizielles 27W-Netzteil). Ein USB-C-Power-Delivery-(PD)-Ladegerät funktioniert ebenfalls, sofern es ausreichend Strom liefert.
 
-  * **Raspberry Pi 4 Model B**: Empfohlen: **5V 3A USB-C-Netzteil** (offizielles 15W-Netzteil). Alternativ kann ein USB-C-PD- oder QC-2.0-Schnellladegerät verwendet werden.
+  * **Raspberry Pi 4 Model B**: **5V 3A USB-C-Netzteil** (offizielles 15W-Netzteil). Ein USB-C-PD- oder QC-2.0-Schnellladegerät funktioniert ebenfalls.
+
+  * **Raspberry Pi 3B / 3B+**: **5V 2,5A Micro-USB-Netzteil** (offizielles 12,5W-Netzteil).
+
+  * **Raspberry Pi Zero 2 W**: **5V 2A Micro-USB-Netzteil**.
 
   .. image:: img/need_power.png
     :width: 400
@@ -40,6 +45,10 @@ Benötigte Komponenten
   * Empfohlen: **32 GB** oder mehr für bessere Leistung und Stabilität
   * Empfohlene Marken: **SanDisk**, **Samsung**
 
+  .. note::
+
+     Die Treiberinstallation verändert die Boot-Konfiguration (``/boot/firmware/config.txt``), das Device-Tree-Overlay und lädt ein Kernelmodul. Am besten starten Sie mit einer frisch beschriebenen Karte. Falls etwas schiefgeht, können Sie mit ``sudo sf-tft uninstall`` und einem Neustart jederzeit zurück.
+
 Optionale Komponenten
 ------------------------
 
@@ -52,10 +61,10 @@ Diese Komponenten sind nicht zwingend erforderlich, verbessern jedoch Einrichtun
   .. image:: img/need_screen.png
     :width: 400
 
-* **Micro-HDMI-Kabel**
+* **HDMI-Kabel**
 
-  * Raspberry Pi 4B und Raspberry Pi 5 benötigen ein **Micro-HDMI-Kabel**, um mit einem Display verbunden zu werden.  
-  * Es wird empfohlen, den **HDMI0-Anschluss** (der dem USB-C-Stromanschluss am nächsten liegt) zu verwenden.
+  * Raspberry Pi 4B, Raspberry Pi 5 und Zero 2 W benötigen ein **Micro-HDMI-Kabel**; der Raspberry Pi 3B / 3B+ verwendet ein **normales HDMI-Kabel**.
+  * Am Raspberry Pi 4B / 5 wird der **HDMI0-Anschluss** (der dem USB-C-Stromanschluss am nächsten liegt) empfohlen.
 
   .. image:: img/need_hdmi.png
     :width: 400

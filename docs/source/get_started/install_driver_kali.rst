@@ -8,10 +8,14 @@ Installation des 3,5'' IPS-Displaytreibers unter Kali
 ===============================================================
 
 In diesem Abschnitt wird erläutert, wie Sie den Treiber für das 3,5''-IPS-Display unter **Kali Linux** installieren.  
-Sie melden sich im System an, öffnen ein Terminal und installieren den Treiber, um die Anzeige auf dem 3,5''-IPS-Display zu aktivieren.
+Kali Linux 2026.3 for Raspberry Pi (X11-Desktop, Kernel 6.12.34) wurde mit diesem Treiber geprüft.
 
-Installation des 3,5'' IPS-Displaytreibers (Wichtig)
-----------------------------------------------------------------------
+.. note::
+
+   Kali läuft auf X11; dort nutzt der Treiber den **fbdev-Einzelbildschirmmodus**: Der 3,5''-Bildschirm und ein HDMI-Monitor können nicht gleichzeitig verwendet werden. Trennen Sie den HDMI-Monitor nach der Installation.
+
+Installation des Treibers (Wichtig)
+------------------------------------------------------------------
 
 #. Schließen Sie Ihren Raspberry Pi an einen Monitor an und schalten Sie ihn ein. Stellen Sie sicher, dass ein Ethernet-Kabel für den Netzwerkzugang angeschlossen ist.
 
@@ -25,35 +29,29 @@ Installation des 3,5'' IPS-Displaytreibers (Wichtig)
 
    Öffnen Sie nach der Anmeldung das **Terminal**.
 
-#. Öffnen Sie den integrierten Firefox-Browser und rufen Sie folgende Adresse auf:
+#. Stellen Sie sicher, dass ``curl`` vorhanden ist; fehlt der Befehl, installieren Sie ihn zuerst:
 
-   ``35-ips-screen.rtfd.io``
+   .. code-block:: bash
 
-#. Kopieren Sie die folgenden Befehle und führen Sie sie nacheinander im Terminal aus, um den Treiber zu installieren:
+      sudo apt update && sudo apt install -y curl
 
-   .. code-block:: shell
-   
-      sudo rm -rf LCD-show-kali
-      git clone https://github.com/sunfounder/LCD-show-kali.git
-      chmod -R 755 LCD-show-kali
-      cd LCD-show-kali/
-      sudo ./MHS35IPS-show
+#. Führen Sie den Installationsbefehl aus:
 
-#. Nach Abschluss der Installation:
+   .. code-block:: bash
 
-   * Trennen Sie den HDMI-Monitor.
-   * Der Raspberry Pi wird automatisch neu gestartet.
-   * Nach dem Neustart wird das System auf dem 3,5''-IPS-Display angezeigt.
+      curl -sSL https://raw.githubusercontent.com/sunfounder/sunfounder-tft35ips/main/install.sh | sudo bash
 
-Display drehen
------------------------------
+#. Das Skript erkennt System und Kernel, lädt den passenden Treiber herunter und schreibt die Konfiguration. Am Ende fragt es, ob neu gestartet werden soll – geben Sie ``y`` ein und drücken Sie die Eingabetaste.
 
-Sie können die Ausrichtung von Bildschirm und Touchfunktion mit folgendem Befehl ändern:
+#. Nach dem Neustart erscheint der Kali-Desktop auf dem 3,5''-IPS-Display. Beim ersten Aufruf des Desktops öffnet sich die Touch-Kalibrierung; folgen Sie :ref:`touch_calibration`.
 
-.. code-block:: shell
+Bildschirm drehen
+-----------------
 
-    cd LCD-show-kali/
-    sudo ./rotate.sh 90
+Unter X11 wird die Rotation mit ``xrandr`` eingestellt. In :ref:`screen_rotation` finden Sie den Befehl sowie den Treiber-Parameter, wenn der Bildschirm bereits beim Start gedreht sein soll.
 
-Das System wird automatisch neu gestartet. Nach dem Neustart sind Anzeige und Touchfunktion auf **90°** gedreht.  
-Sie können ``90`` durch ``0``, ``180`` oder ``270`` ersetzen, um die gewünschte Ausrichtung einzustellen.
+Wie es weitergeht
+-----------------
+
+* Touch neu kalibrieren: :ref:`touch_calibration`.
+* Alles auf einmal prüfen: ``sudo sf-tft doctor``.

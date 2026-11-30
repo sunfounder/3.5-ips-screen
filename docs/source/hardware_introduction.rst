@@ -44,6 +44,10 @@ Hardwarebeschreibung
       - 132 × 96 × 40 (mm)
     * - Produktgewicht (inklusive Verpackung)
       - 93,8 g
+    * - Stiftleiste
+      - 40-polig, gleiche Pin-Reihenfolge wie beim 40-poligen Raspberry-Pi-Header
+    * - EDID-Identität
+      - Hersteller SFN, Modell MHS35-IPS, eingebauter 480×320@30-Modus
 
 **Schnittstellenbelegung**
 
@@ -104,3 +108,19 @@ Auf der Rückseite des Displays befinden sich zwei Lüfter-Pins, an die ein exte
 .. image:: img/3.5_ips_fan_pins.png
   :width: 400
   :align: center
+
+**Lieferumfang**
+
+.. list-table::
+    :header-rows: 0
+    :widths: 40 60
+
+    * - 3,5'' IPS-Touchscreen
+      - × 1
+    * - Quick-Start-Karte
+      - × 1 (Installationsbefehl und QR-Code zum Tutorial)
+
+Verpackungsgröße 132 × 96 × 40 mm, Gewicht inklusive Verpackung 93,8 g.
+
+* Tutorial: https://docs.sunfounder.com/projects/35-ips-screen/
+* Treiber-Repository: https://github.com/sunfounder/sunfounder-tft35ips

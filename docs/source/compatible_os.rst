@@ -5,118 +5,78 @@
 
 .. _compatible_os:
 
-Compatible Systems and Raspberry Pi Boards
+Kompatible Systeme und Raspberry-Pi-Boards
 ===============================================
 
-.. note::
-
-   * 表格中的 compatibility tests were conducted on **2026.3.17**.  
+Der 3,5''-Bildschirm wird vom einheitlichen SunFounder-Treiber (aktuell **v1.0.10**) angesprochen. Der Treiber passt sich an das Betriebssystem und den Kernel an, daher genügt derselbe Installationsbefehl für Raspberry Pi OS, Ubuntu und Kali Linux.
 
 .. note::
 
-    * For the **Raspberry Pi OS**: 
+   * Für die Treiberinstallation ist am Raspberry Pi eine Netzwerkverbindung nötig.
+   * Nur die unten aufgeführten Systeme sind geprüft. Bei anderen Versionen funktioniert der Bildschirm möglicherweise nicht, oder Touch und Rotation verhalten sich anders.
+   * Nicht aufgeführte Systeme (zum Beispiel RetroPie) werden vom aktuellen Treiber nicht unterstützt.
 
-      - If you are using a **Raspberry Pi 4 or 5**, please Go to Raspberry Pi Imager to install the latest Trixie system (released:2025-10-1).     
-      - If you are using a **Raspberry Pi 3B/3B+ or Zero 2W**, please visit |link_bullseye| to download it.
-      - Not yet adapted for the Raspberry Pi Zero W. 
+Unterstützte Boards
+-------------------
 
-    * For **Ubuntu** system, please Go to Raspberry Pi Imager and select either **Ubuntu Desktop 24.04 LTS (64 bit)** or **Ubuntu Server 24.04 LTS (64 bit)**.
-    
-    * For **Kali Linux** system, please visit |link_kali_202503| to download it.
-
-    * For the **Retropie** system, please download the version for your Raspberry Pi (not Pi 5) from the |link_retropie| .
-
-.. list-table:: 3.5'' IPS Screen Compatibility
+.. list-table::
    :header-rows: 1
-   :widths: 20 35 15 30
+   :widths: 35 15 50
 
-   * - Raspberry Pi
-     - Operating System
-     - IPS Screen
-     - Notes
-   * - Pi 5
-     - Raspberry Pi OS (Trixie 64-bit)
+   * - Board
+     - Support
+     - Hinweise
+   * - Raspberry Pi 5
      - ✔
-     - Fully compatible; recommended
-   * - Pi 5
-     - Raspberry Pi OS (Bookworm 64-bit)
+     - Empfohlen
+   * - Raspberry Pi 4 Model B
      - ✔
-     - Works; run ``startx`` after driver install
-   * - Pi 4
-     - Raspberry Pi OS (Trixie 64-bit)
+     - Empfohlen
+   * - Raspberry Pi 3B / 3B+
      - ✔
-     - Fully compatible
-   * - Pi 4
-     - Raspberry Pi OS (Bookworm 64-bit)
+     - Geprüft mit Raspberry Pi OS Bookworm
+   * - Raspberry Pi Zero 2 W
      - ✔
-     - Stable; dual display supported
-   * - Pi 4
-     - Ubuntu 24.04 (Desktop)
-     - ✔
-     - Works with manual driver setup
-   * - Pi 4
-     - Ubuntu Server 24.04
+     - Geprüft mit Raspberry Pi OS Trixie; eine 40-polige Stiftleiste muss aufgelötet werden
+   * - Raspberry Pi Zero (Original) / Pi 1 / Pi 2
      - ✘
-     - No GUI; screen not supported
-   * - Pi 4
-     - Kali Linux (2025)
-     - ✘
-     - Black screen after driver install
-   * - Pi 4
-     - RetroPie
-     - ✔
-     - Fully supported
+     - Nicht offiziell unterstützt
 
+Geprüfte Systeme
+----------------
 
-.. .. list-table::
-..     :header-rows: 1
+.. list-table::
+   :header-rows: 1
+   :widths: 30 18 18 34
 
-..     * - System / Board
-..       - Pi 5
-..       - Pi 4B
-..     * - Raspberry Pi OS
-..       - #. Trixie Desktop 64bit (released: 2025-12-04)
-..         #. Bookwarm Desktop 64bit(released: 2025-11-24, 2025-05-13, 2025-05-06)
-..       - #. Trixie Desktop 64bit (released: 2025-12-04)
-..         #. Bookwarm Desktop 64bit(released: 2025-11-24, 2025-05-13, 2025-05-06)
+   * - Betriebssystem
+     - Kernel
+     - Geprüft auf
+     - Hinweise
+   * - Raspberry Pi OS Bookworm 64-bit (Debian 12)
+     - 6.12.109
+     - Pi 4 / Pi 3
+     - Geprüft
+   * - Raspberry Pi OS Trixie 64-bit (Debian 13)
+     - 6.18.50
+     - Pi Zero 2 W
+     - Geprüft
+   * - Raspberry Pi OS Trixie Lite (ohne Desktop)
+     - 6.18.50
+     - —
+     - Geprüft; nur Konsolenausgabe, Rotation wird in ``config.txt`` gesetzt
+   * - Kali Linux 2026.3 (X11-Desktop)
+     - 6.12.34
+     - —
+     - Geprüft; fbdev-Einzelbildschirmmodus
+   * - Ubuntu 26.10 for Raspberry Pi
+     - 7.3.0-1003-raspi
+     - —
+     - Unterstützt seit Treiber v1.0.8
 
-..     * - RetroPie
-..       - No related system
-..       - Yes (No touch)
-..     * - Kali Linux
-..       - Yes, kali-linux-2025.3-raspberry-pi-arm64
-..       - Yes, kali-linux-2025.3-raspberry-pi-arm64
-..     * - Ubuntu
-..       - Yes, 
-..       - Yes, Ubuntu Desktop 24.04.4 LTS
-    
+Nächste Schritte
+----------------
 
-.. .. list-table::
-..     :header-rows: 1
-
-..     * - System / Board
-..       - Pi 5
-..       - Pi 4B
-..       - Pi 3B/3B+
-..       - Pi Zero 2 W
-..     * - Raspberry Pi OS
-..       - Yes, Debian Trixie 64bit system (released:2025-10-1)
-..       - Yes, Debian Trixie 64bit system (released:2025-10-1)
-..       - Yes, Bullseye OS 2022-09-06-raspios-bullseye
-..       - Yes, Bullseye OS 2022-09-06-raspios-bullseye
-..     * - RetroPie
-..       - No related system
-..       - Yes (No touch)
-..       - Yes (No touch)
-..       - Yes (No touch)
-..     * - Kali Linux
-..       - Yes, kali-linux-2025.3-raspberry-pi-arm64
-..       - Yes, kali-linux-2025.3-raspberry-pi-arm64
-..       - Yes, kali-linux-2025.3-raspberry-pi-arm64
-..       - NO
-..     * - Ubuntu
-..       - Yes, Ubuntu Desktop/Server 64bit 25.04
-..       - Yes, Ubuntu Desktop/Server 64bit 25.04
-..       - Yes, Ubuntu Server 64bit 25.04/Ubuntu Server 64bit 24.04.2 LTS
-..       - Yes, Ubuntu Server 64bit 25.04/Ubuntu Server 64bit 24.04.2 LTS
- 
+* Hardware vorbereiten: :doc:`get_started/need_components`
+* System installieren: :doc:`get_started/install_os`
+* Treiber installieren: :ref:`install_driver`
