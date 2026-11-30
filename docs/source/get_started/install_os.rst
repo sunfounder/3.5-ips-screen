@@ -12,26 +12,23 @@ Different systems are supported depending on your Raspberry Pi model and use cas
 
 .. note::
 
-    Currently, the 3.5-inch display is only compatible with Raspberry Pi 4 and Raspberry Pi 5. For Raspberry Pi 3B, 3B+, and Zero 2W, it is not recommended to use them with the 3.5-inch display, as installing the touchscreen driver may cause it to malfunction.
+    The unified driver (v1.0.10) supports Raspberry Pi 5, 4B, 3B / 3B+, and Zero 2 W. The supported and verified systems are:
 
     * For **Raspberry Pi OS**:
 
-      - Trixie Desktop (64-bit) (released: 2025-12-04)
-      - Bookworm Desktop (64-bit) (released: 2025-11-24, 2025-05-13, 2025-05-06)
-
-        After installing the driver on Bookworm, you need to run ``startx`` to enter the desktop environment.
+      - Trixie Desktop (64-bit), kernel 6.18.50
+      - Trixie Lite (64-bit, no desktop), kernel 6.18.50
+      - Bookworm Desktop (64-bit), kernel 6.12.109
 
     * For **Ubuntu**:
 
-      - |link_ubuntu_2404| (Raspberry Pi 4 only)
+      - Ubuntu 26.10 for Raspberry Pi, kernel 7.3.0-1003-raspi (supported since driver v1.0.8)
 
     * For **Kali Linux**:
 
-      - |link_kali_202503|
+      - Kali Linux 2026.3 (X11 desktop), kernel 6.12.34
 
-    * For **RetroPie**:
-
-      - |link_retropie| (Raspberry Pi 4 only)
+    RetroPie is not a supported target of the current driver. For a full compatibility matrix, see :doc:`/compatible_os`.
 
 .. toctree::
     :maxdepth: 1

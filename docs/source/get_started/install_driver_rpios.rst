@@ -2,13 +2,13 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
-.. _install_driver_rapios:
+.. _install_driver_rpios:
 
-Install 3.5'' IPS Screen Driver on Raspberry Pi OS
+Install the Driver on Raspberry Pi OS
 =========================================================
 
 This section explains how to install the 3.5'' IPS screen driver on **Raspberry Pi OS**.  
-You can access your Raspberry Pi either with a monitor or via SSH (headless), and then install the driver to enable the screen.
+You can access your Raspberry Pi either with a monitor or via SSH (headless), and then run the install command to enable the screen.
 
 If You Have a Screen
 -------------------------
@@ -70,7 +70,7 @@ This is the most convenient method for most users.
       # Example:
       ssh daisy@pi.local
 
-2. Alternatively, locate your Pi’s IP address from your router’s DHCP list and connect with:
+#. Alternatively, locate your Pi's IP address from your router's DHCP list and connect with:
 
    .. code-block:: bash
 
@@ -78,12 +78,12 @@ This is the most convenient method for most users.
       # Example:
       ssh daisy@192.168.1.42
 
-3. On first login, type ``yes`` to confirm the SSH certificate.
+#. On first login, type ``yes`` to confirm the SSH certificate.
 
-4. Enter the password you configured in Raspberry Pi Imager.  
+#. Enter the password you configured in Raspberry Pi Imager.  
    (Nothing appears while typing—this is normal.)
 
-5. After login, you now have full command-line access.
+#. After login, you now have full command-line access.
 
    .. image:: img/ssh_login.png
       :align: center
@@ -104,37 +104,43 @@ If you prefer a graphical interface:
 
 --------------------------------------
 
-Install 3.5'' IPS Screen Driver (Important)
+Install the Driver (Important)
 --------------------------------------------------
 
-This is the key step to enable the 3.5'' IPS screen.
+This is the key step to enable the 3.5'' IPS screen. The same command works on the desktop and the Lite image.
 
-Run the following commands:
+#. Open a terminal (or the SSH session) on the Raspberry Pi.
 
-.. code-block:: shell
+#. Make sure ``curl`` is available. Raspberry Pi OS normally ships with it; if you are not sure, run:
 
-   sudo rm -rf LCD-show
-   git clone https://github.com/sunfounder/LCD-show.git
-   chmod -R 755 LCD-show
-   cd LCD-show/
-   sudo ./MHS35IPS-show
+   .. code-block:: bash
 
-After installation:
+      sudo apt update && sudo apt install -y curl
 
-* Disconnect the HDMI monitor. 
-* After rebooting, the system will be displayed on the 3.5'' IPS screen.
+#. Run the install command:
 
-Rotate the Display
------------------------------
+   .. code-block:: bash
 
-You can rotate the display and touch orientation by running:
+      curl -sSL https://raw.githubusercontent.com/sunfounder/sunfounder-tft35ips/main/install.sh | sudo bash
 
+#. The script detects your system and kernel, downloads the matching driver, and writes the configuration. At the end it asks whether to reboot — type ``y`` and press Enter.
 
+#. After the reboot the desktop appears on the 3.5'' IPS screen:
 
-.. code-block:: shell
+   .. image:: img/tft_desktop_480x320.png
+      :width: 70%
+      :align: center
 
-    cd LCD-show/
-    sudo ./rotate.sh 90
+#. The first time you enter the desktop, the touch calibration window opens automatically. Follow :ref:`touch_calibration`, then the screen is ready to use.
 
-The system will reboot automatically. After restart, the screen and touch orientation will be rotated to **90°**.  
-You can replace ``90`` with ``0``, ``180``, or ``270`` to set the desired rotation.
+.. note::
+
+   * On Raspberry Pi OS the desktop runs on Wayland, so the 3.5'' screen is a second display output and the HDMI monitor can stay connected.
+   * On the **Trixie Lite** image there is no desktop: the console is shown on the screen, and the orientation is set with the overlay parameter described in :ref:`screen_rotation`.
+
+What to Do Next
+---------------
+
+* Touch does not feel accurate? Recalibrate: :ref:`touch_calibration`.
+* Want the screen portrait, or rotated? See :ref:`screen_rotation`.
+* Anything looks wrong? Run ``sudo sf-tft doctor`` and follow the hints, or check the :doc:`/faq`.

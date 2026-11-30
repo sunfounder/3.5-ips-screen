@@ -5,117 +5,103 @@
 FAQ
 ===========================
 
-Compatible Raspberry Pi Models
+Which Raspberry Pi models are supported?
 -------------------------------------------
 
-Currently, the 3.5-inch display is only compatible with Raspberry Pi 4 and Raspberry Pi 5. For Raspberry Pi 3B, 3B+, and Zero 2W, it is not recommended to use them with the 3.5-inch display, as installing the touchscreen driver may cause it to malfunction.
+Raspberry Pi 5, Raspberry Pi 4 Model B, Raspberry Pi 3B / 3B+, and Raspberry Pi Zero 2 W.  
+The full list, including the verified systems and kernels, is in :doc:`/compatible_os`.
 
 Can this screen work on Ubuntu, Kali Linux, or RetroPie?
 -----------------------------------------------------------------
 
-Yes, but only with specific OS versions.  
-If you install an unsupported version, the screen may not work after installing the driver.
+The unified driver supports **Raspberry Pi OS**, **Ubuntu for Raspberry Pi**, and **Kali Linux**. RetroPie is not a supported target of the current driver (v1.0.10); please use one of the three systems above.
 
-Supported systems:
+The verified versions are:
 
 * **Raspberry Pi OS**
 
-  - Trixie Desktop (64-bit) (released: 2025-12-04)
-  - Bookworm Desktop (64-bit) (released: 2025-11-24, 2025-05-13, 2025-05-06)
-
-    After installing the driver on Bookworm, run ``startx`` to enter the desktop environment.
+  - Trixie Desktop / Lite (64-bit), kernel 6.18.50
+  - Bookworm Desktop (64-bit), kernel 6.12.109
 
 * **Ubuntu**
 
-  - |link_ubuntu_2404| (Raspberry Pi 4 only)
+  - Ubuntu 26.10 for Raspberry Pi, kernel 7.3.0-1003-raspi (supported since driver v1.0.8)
 
 * **Kali Linux**
 
-  - |link_kali_202503|
-
-* **RetroPie**
-
-  - |link_retropie| (Raspberry Pi 4 only)
+  - Kali Linux 2026.3 (X11 desktop), kernel 6.12.34
 
 Why does my screen stay black or white after powering on?
 --------------------------------------------------------------------
 
-* Make sure the correct driver is installed. See :ref:`install_driver`.
-* Ensure your operating system is compatible. See :ref:`install_os`.
-* Check that the screen is properly connected to the GPIO pins.
+* Make sure the screen is fully seated on the 40-pin GPIO header.
+* Make sure the install script has been run and the Raspberry Pi has been rebooted afterwards.
+* Run the self-check and follow its hints:
+
+  .. code-block:: bash
+
+     sudo sf-tft doctor
+
+How do I troubleshoot installation or runtime problems?
+-----------------------------------------------------------
+
+Always start with the self-check:
+
+.. code-block:: bash
+
+   sudo sf-tft doctor
+
+It checks the configuration file, the driver module, the display output, the resolution, the touch device, the calibration state, and the system log one by one, and prints a hint for every item that reports ``[WARN]`` or ``[FAIL]``.
 
 Can I use the 3.5'' IPS screen together with an HDMI monitor?
 --------------------------------------------------------------------------------
 
-No. After installing the 3.5'' IPS screen driver, it is recommended to disconnect the HDMI monitor.
+Yes, under **Wayland** (the default Raspberry Pi OS desktop and Ubuntu): the 3.5'' screen is used as a second display output and both screens can be active at the same time.
 
-If the HDMI monitor remains connected, it may show a black screen or no display output.
-
-Restore Display to HDMI
---------------------------
-
-#. If you only installed the 3.5'' display driver and did not make other changes to the config.txt file, you can run the following command to restore:
-
-   .. code-block:: bash
-
-      cd LCD-show
-      sudo ./system_restore.sh
-
-   After restoration, the 3.5'' display will no longer work and the driver will need to be reinstalled. This method applies when your system is relatively clean or freshly set up.
-
-#. If you have also modified the config.txt file, the safest method is to manually edit it:
-
-   * Run the following command to open the config.txt file:
-
-     .. code-block:: bash
-
-        sudo nano /boot/config.txt
-
-   * Scroll to the bottom and comment out the changes added by the 3.5'' display driver:
-
-     .. code-block:: bash
-
-        [all]
-        hdmi_force_hotplug=1
-        dtparam=i2c_arm=on
-        dtparam=spi=on
-        enable_uart=1
-        dtoverlay=mhs35ips:rotate=90
-        hdmi_group=2
-        hdmi_mode=1
-        hdmi_mode=87
-        hdmi_cvt 480 320 60 6 0 0 0
-        hdmi_drive=2
-
-   * Press Ctrl+X, then Y, and Enter to save the file and exit.
-
-   * Then reboot the Raspberry Pi. The HDMI display will work again.
-
-   * If you want to restore the 3.5'' display, simply uncomment the lines above.
-   
-What if I get ``git not found`` or network errors during installation?
---------------------------------------------------------------------------------------
-
-Make sure your Raspberry Pi is connected to the internet.
-
-If Git is not installed, run:
-
-* ``sudo apt update``
-* ``sudo apt install git``
-
-Then retry the installation.
+On pure **X11** systems (such as Kali) the driver uses the fbdev single-screen mode, so only one display can be used at a time — disconnect the HDMI monitor.
 
 Why is the screen orientation incorrect?
 --------------------------------------------------------
 
-You can fix the screen and touch orientation by running:
+The screen leaves the factory in the 180° (landscape) orientation. Rotate it in the desktop settings, with ``wlr-randr`` / ``xrandr``, or with the overlay parameter in ``config.txt``. See :ref:`screen_rotation` for the exact commands and values.
 
-* ``cd LCD-show/``   (adjust the path depending on your OS)
-* ``sudo ./rotate.sh 90``
+The touch position is not accurate. What should I do?
+--------------------------------------------------------
 
-Replace ``90`` with ``0``, ``180``, or ``270`` as needed.
+Calibrate the touch panel:
 
+.. code-block:: bash
 
+   sudo sf-tft calibrate
+
+Tap the four yellow crosses one by one (top-left, top-right, bottom-left, bottom-right), then tap **Done** on the test screen. See :ref:`touch_calibration`.
+
+In the Ubuntu desktop the touch lands on another screen
+---------------------------------------------------------
+
+GNOME can route touch events to a different display. Bind the touch device to the 3.5'' screen once:
+
+.. code-block:: bash
+
+   sudo sf-tft touch-map
+
+The mapping is kept after a reboot, so this only has to be done once.
+
+What if I get ``git not found`` or network errors during installation?
+--------------------------------------------------------------------------------------
+
+* Make sure the Raspberry Pi is connected to the internet.
+* The install script installs ``git`` automatically, but ``curl`` has to exist beforehand (see :ref:`install_driver`).
+* If the network is restricted, run ``sudo apt update`` first and then retry the installation.
+
+How do I uninstall the driver?
+-------------------------------------------
+
+.. code-block:: bash
+
+   sudo sf-tft uninstall
+
+Then reboot. The driver, the device tree overlay, the ``sf-tft`` tools, and the configuration entries added by the installer are removed, and the system boots on HDMI again.
 
 Why does the fan keep spinning? Can it be controlled by software?
 ------------------------------------------------------------------------------------------
@@ -135,7 +121,7 @@ Remote Access Issues
 * **ssh: Could not resolve hostname ...**
 
   * Check that the hostname is correct.
-  * If it still fails, use the Raspberry Pi’s IP address instead of ``<hostname>.local``.
+  * If it still fails, use the Raspberry Pi's IP address instead of ``<hostname>.local``.
 
 * **The term 'ssh' is not recognized... (Windows)**
 

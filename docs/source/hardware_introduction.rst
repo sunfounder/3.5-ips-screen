@@ -44,6 +44,10 @@ Hardware Description
       - 132 × 96 × 40 (mm)
     * - Product Weight (Including Package)
       - 93.8 g
+    * - Pin Header
+      - 40-pin, same pin order as the Raspberry Pi 40-pin header
+    * - EDID Identity
+      - Manufacturer SFN, model MHS35-IPS, built-in 480×320@30 mode
 
 **Interface Definition**
 
@@ -105,3 +109,19 @@ On the back of the screen, there are two fan pins that allow you to connect an e
   :width: 400
   :align: center
 
+
+**Package Contents**
+
+.. list-table::
+    :header-rows: 0
+    :widths: 40 60
+
+    * - 3.5'' IPS Touch Screen
+      - × 1
+    * - Quick Start Card
+      - × 1 (install command and tutorial QR code)
+
+Package size 132 × 96 × 40 mm, weight 93.8 g including the package.
+
+* Tutorial: https://docs.sunfounder.com/projects/35-ips-screen/
+* Driver repository: https://github.com/sunfounder/sunfounder-tft35ips
