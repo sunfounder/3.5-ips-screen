@@ -27,7 +27,9 @@ Rotate in the Desktop (Recommended)
 
       wlr-randr --output SPI-1 --transform 90
 
-   Replace ``90`` with ``0``, ``180``, or ``270``. ``0`` means "no rotation".
+   Replace ``90`` with ``normal`` (no rotation), ``180``, or ``270``. Use
+   ``normal`` for the upright landscape orientation: the tool does not accept
+   ``0`` and answers ``invalid transform: 0``.
 
    .. note::
 
@@ -51,11 +53,19 @@ Open **Settings → Displays → Orientation** and choose the direction you want
 
 **Kali (X11)**
 
+On Kali the screen is driven by the ``fbdev`` driver, and that output has no
+rotation support: ``xrandr --rotate`` answers ``output default cannot use
+rotation``. Rotate it in the driver instead (see the next section).
+
+For reference, on an X11 desktop that drives the screen through the
+modesetting driver, the command is:
+
 .. code-block:: bash
 
-   xrandr --output <output name> --rotate left
+   xrandr                                  # list the output names
+   xrandr --output HDMI-1 --rotate left    # HDMI-1 is an example name
 
-Run ``xrandr`` without arguments to list the output names, then replace ``left`` with ``normal``, ``right``, or ``inverted``.
+The rotation can be ``normal``, ``left``, ``right``, or ``inverted``.
 
 Rotate in the Driver (Lite Image or Portrait at Boot)
 -----------------------------------------------------
