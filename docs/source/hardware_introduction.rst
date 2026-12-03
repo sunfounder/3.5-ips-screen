@@ -120,6 +120,8 @@ On the back of the screen, there are two fan pins that allow you to connect an e
       - × 1
     * - Quick Start Card
       - × 1 (install command and tutorial QR code)
+    * - Touch Pen
+      - × 1 (for the resistive touch panel)
 
 Package size 132 × 96 × 40 mm, weight 93.8 g including the package.
 

@@ -8,13 +8,13 @@
 Compatible Systems and Raspberry Pi Boards
 ===============================================
 
-The 3.5'' IPS screen is driven by SunFounder's unified driver (currently **v1.0.10**). The driver adapts itself to the operating system and kernel it finds, so the same install command works on Raspberry Pi OS, Ubuntu, and Kali Linux.
+The 3.5'' IPS screen is driven by SunFounder's unified driver (currently **v1.0.10**). The driver detects the operating system and kernel it runs on, so the same install command works on Raspberry Pi OS, Ubuntu, and Kali Linux.
 
 .. note::
 
-   * The driver installation needs network access on the Raspberry Pi.
-   * Only the systems listed below have been verified. With other versions the screen may not work, or touch and rotation may behave differently.
-   * Systems not listed here (for example RetroPie) are not supported targets of the current driver.
+   * The Raspberry Pi needs internet access while the driver is installed.
+   * Only the boards and systems below have been tested. With other versions the screen may not work, or the touch and rotation may behave differently.
+   * Systems that are not listed — for example RetroPie — are not supported by the current driver.
 
 Supported Boards
 ----------------
@@ -34,10 +34,10 @@ Supported Boards
      - Recommended
    * - Raspberry Pi 3B / 3B+
      - ✔
-     - Verified with Raspberry Pi OS Bookworm
+     - Tested with Raspberry Pi OS Bookworm
    * - Raspberry Pi Zero 2 W
      - ✔
-     - Verified with Raspberry Pi OS Trixie; a 40-pin header has to be soldered onto the board
+     - Tested with Raspberry Pi OS Trixie; a 40-pin header has to be soldered onto the board
    * - Raspberry Pi Zero (original) / Pi 1 / Pi 2
      - ✘
      - Not officially supported
@@ -51,7 +51,7 @@ Verified Systems
 
    * - Operating System
      - Kernel
-     - Verified On
+     - Tested On
      - Notes
    * - Raspberry Pi OS Bookworm 64-bit (Debian 12)
      - 6.12.109
@@ -73,6 +73,13 @@ Verified Systems
      - 7.3.0-1003-raspi
      - —
      - Supported since driver v1.0.8
+
+Which One Should I Choose?
+--------------------------
+
+* **First time with a Raspberry Pi?** Use **Raspberry Pi OS (Trixie Desktop, 64-bit)**. Everything in this guide is written with that system in mind.
+* **Need a very light system without a desktop?** Use **Trixie Lite**. The screen then shows the console, and the orientation is set in ``config.txt`` (see :ref:`screen_rotation`).
+* **Ubuntu or Kali user?** Both work, but only the versions listed above. On Kali the driver uses the fbdev single-screen mode, so the screen and an HDMI monitor cannot be used at the same time.
 
 Next Steps
 ----------

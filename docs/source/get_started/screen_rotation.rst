@@ -4,44 +4,63 @@
 
 .. _screen_rotation:
 
-Screen Rotation
+5. Screen Rotation
 ===============================================
 
-The screen leaves the factory in the **180°** orientation, which is the landscape 480×320 you see in the pictures. 
+The screen leaves the factory in the **180°** orientation — the landscape 480×320 you see in the pictures.
 
-Whenever possible, rotate the screen inside the system: no configuration file and no reboot are needed. Only on the Lite image (no desktop), or when the screen has to be in portrait already at boot, is the driver-side parameter used.
+There are two ways to rotate it:
+
+* **In the desktop** (recommended): no configuration file and no reboot.
+* **In the driver**: only for the Lite image (no desktop), or when the screen has to be in portrait already at boot.
 
 Rotate in the Desktop (Recommended)
 -----------------------------------
 
-**Wayland** (the default Raspberry Pi OS desktop):
+**Raspberry Pi OS (Wayland)**
 
-* Open **Screen Configuration** in the desktop settings and change the orientation of the touchscreen output, or run:
+#. Open the Raspberry Pi menu and choose **Preferences → Screen Configuration**, then set the orientation of the touchscreen output.
 
-  .. code-block:: bash
+#. Or run this command in a terminal:
 
-     wlr-randr --output SPI-1 --transform 90
+   .. code-block:: bash
 
-  Replace ``90`` with ``0``, ``180``, or ``270`` to get the direction you want. The output name ``SPI-1`` can be read from the ``wlr-randr`` output if your system names it differently.
+      wlr-randr --output SPI-1 --transform 90
 
-* To keep the orientation after every boot, add the command to the desktop autostart file:
+   Replace ``90`` with ``0``, ``180``, or ``270``. ``0`` means "no rotation".
 
-  .. code-block:: bash
+   .. note::
 
-     echo "wlr-randr --output SPI-1 --transform 90" >> ~/.config/labwc/autostart
+      ``SPI-1`` is the output name on a standard setup. If the command complains about an unknown output, run ``wlr-randr`` on its own, look for the name that starts with ``SPI``, and use that name instead.
 
-**X11** (such as Kali):
+#. To keep the orientation after every boot, add the command to the desktop autostart file:
+
+   .. code-block:: bash
+
+      echo "wlr-randr --output SPI-1 --transform 90" >> ~/.config/labwc/autostart
+
+**Ubuntu**
+
+Open **Settings → Displays → Orientation** and choose the direction you want.
+
+.. warning::
+
+   The 3.5-inch screen is small. After you rotate it, the Settings window may be larger than the screen, so you cannot reach the **Apply** button — and then you cannot rotate it back from the desktop either.
+
+   If that happens, set the orientation in the driver instead (see the next section) and reboot.
+
+**Kali (X11)**
 
 .. code-block:: bash
 
    xrandr --output <output name> --rotate left
 
-Use ``xrandr`` without arguments to list the output names, and replace ``left`` with ``normal``, ``right``, or ``inverted``.
+Run ``xrandr`` without arguments to list the output names, then replace ``left`` with ``normal``, ``right``, or ``inverted``.
 
 Rotate in the Driver (Lite Image or Portrait at Boot)
 -----------------------------------------------------
 
-#. Open ``/boot/firmware/config.txt`` with an editor:
+#. Open ``/boot/firmware/config.txt`` in an editor:
 
    .. code-block:: bash
 
@@ -53,7 +72,7 @@ Rotate in the Driver (Lite Image or Portrait at Boot)
 
       dtoverlay=sunfounder-tft35ips,rotate=90
 
-#. Save the file and reboot for the change to take effect.
+#. Save the file (``Ctrl + O``, then ``Enter``) and exit the editor (``Ctrl + X``), then reboot.
 
 Available values:
 
@@ -64,7 +83,7 @@ Available values:
    * - Value
      - Orientation
    * - 0
-     - Same direction as the pin header (normal orientation)
+     - Same direction as the pin header (no rotation)
    * - 90
      - 90° clockwise
    * - 180
@@ -74,5 +93,5 @@ Available values:
 
 .. note::
 
-   * The overlay value defines the orientation at boot. A rotation done later in the desktop overrides it until the next reboot.
-   * After rotating the screen, recalibrate the touch once if the pointer does not follow your finger — see :ref:`touch_calibration`.
+   * The overlay value sets the orientation at boot. A rotation done later in the desktop overrides it until the next reboot.
+   * After rotating the screen, calibrate the touch once more if the pointer does not follow your pen — see :ref:`touch_calibration`.

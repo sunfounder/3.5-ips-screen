@@ -7,6 +7,8 @@
 
 Before we start using this screen, let's prepare the essential hardware.
 
+The screen itself plugs straight onto the 40-pin GPIO header, so no cables or soldering are needed for it. A **touch pen** is included in the box for the touch panel.
+
 Required Components
 ------------------------------
 

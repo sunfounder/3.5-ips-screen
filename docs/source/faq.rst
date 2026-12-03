@@ -11,6 +11,14 @@ Which Raspberry Pi models are supported?
 Raspberry Pi 5, Raspberry Pi 4 Model B, Raspberry Pi 3B / 3B+, and Raspberry Pi Zero 2 W.  
 The full list, including the verified systems and kernels, is in :doc:`/compatible_os`.
 
+How do I open a terminal on the Raspberry Pi?
+-----------------------------------------------
+
+* **On the desktop**: click the terminal icon in the taskbar, or press **Ctrl + Alt + T**.
+* **Without a monitor**: connect over SSH (see the appendix), then run the commands there.
+
+Everything in this guide is typed into that terminal window. Copy a command, paste it, and press **Enter**.
+
 Can this screen work on Ubuntu, Kali Linux, or RetroPie?
 -----------------------------------------------------------------
 
@@ -76,8 +84,19 @@ Calibrate the touch panel:
 
 Tap the four yellow crosses one by one (top-left, top-right, bottom-left, bottom-right), then tap **Done** on the test screen. See :ref:`touch_calibration`.
 
-In the Ubuntu desktop the touch lands on another screen
----------------------------------------------------------
+The touch calibration window did not appear. What now?
+-------------------------------------------------------
+
+Open it yourself from a terminal:
+
+.. code-block:: bash
+
+   sudo sf-tft calibrate
+
+The window only opens automatically the first time you enter the desktop after installing the driver. If you closed it, or if you installed the driver on a Lite image and then added a desktop later, run the command above once.
+
+In the Ubuntu desktop the touch lands on another screen. What can I do?
+-----------------------------------------------------------------------
 
 GNOME can route touch events to a different display. Bind the touch device to the 3.5'' screen once:
 

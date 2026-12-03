@@ -7,67 +7,74 @@
 3. Install the Driver
 =============================================
 
-The 3.5'' IPS screen is driven by SunFounder's unified driver. A single install script detects your operating system and kernel, downloads the matching driver, installs the helper tools, and writes the configuration for you. The driver also ships the ``sf-tft`` command, which handles touch calibration, screen rotation, self-check, and uninstall.
-
-The same command is used on **Raspberry Pi OS**, **Ubuntu**, and **Kali Linux**. Pick the page that matches the system running on your Raspberry Pi:
-
-* :ref:`install_driver_rpios` — Raspberry Pi OS (desktop or Lite)
-* :ref:`install_driver_ubuntu` — Ubuntu for Raspberry Pi
-* :ref:`install_driver_kali` — Kali Linux
-
-.. note::
-
-   * The Raspberry Pi needs network access during installation.
-   * ``curl`` must be available. Raspberry Pi OS includes it; on Ubuntu and Kali minimal images install it first (see the steps below).
-   * Supported models and verified systems are listed in :doc:`/compatible_os`.
+The screen needs a driver before it can show anything. SunFounder provides one installer that works on **Raspberry Pi OS**, **Ubuntu**, and **Kali Linux**: it detects your system and kernel, downloads the matching driver, installs it, and writes the configuration. It also adds a small tool called ``sf-tft``, which you can use later for touch calibration, rotation, self-check, and uninstall.
 
 Before You Start
 ----------------
 
 #. Power off the Raspberry Pi.
 #. Plug the screen onto the 40-pin GPIO header and press it down until it is fully seated.
-#. Power the Raspberry Pi back on and boot into the system.
+#. Power the Raspberry Pi back on and boot into **Raspberry Pi OS**, **Ubuntu**, or **Kali Linux**.
 
-Install with One Command
-------------------------
+The Raspberry Pi must be connected to the internet while you install, because the installer downloads the driver.
 
-#. Open a terminal on the Raspberry Pi (or connect over SSH).
+Install the Driver
+------------------
 
-#. Make sure ``curl`` is installed:
+#. Open a **terminal** on the Raspberry Pi (or connect to it over SSH).
+
+   .. tip::
+
+      On the Raspberry Pi OS desktop, click the terminal icon in the taskbar, or press **Ctrl + Alt + T**.
+
+#. Check that ``curl`` is available. Raspberry Pi OS includes it; on Ubuntu and Kali you may have to install it first:
 
    .. code-block:: bash
 
       sudo apt update && sudo apt install -y curl
 
-#. Run the install command:
+#. Run the install command. Copy the whole line, paste it into the terminal, and press **Enter**:
 
    .. code-block:: bash
 
       curl -sSL https://raw.githubusercontent.com/sunfounder/sunfounder-tft35ips/main/install.sh | sudo bash
 
-#. The script identifies the system and kernel, downloads the matching driver, installs ``git`` and the helper tools, and writes the configuration. No input is needed while it runs.
+#. Wait until the script finishes. It detects your system and kernel, downloads the matching driver, and writes the configuration. You do not need to type anything while it runs.
 
-#. At the end the script asks whether to reboot. Type ``y`` and press Enter; the Raspberry Pi restarts automatically.
+#. At the end the script asks whether to reboot. Type ``y`` and press **Enter**; the Raspberry Pi restarts by itself.
 
-#. After the reboot the screen lights up. The first time you enter the desktop, the touch calibration window opens automatically — see :ref:`touch_calibration`.
+#. After the reboot the desktop appears on the 3.5'' screen, and the touch calibration window opens automatically:
 
-What the Script Changes
------------------------
+   .. image:: img/tft_calibration.png
+      :width: 70%
+      :align: center
 
-* Installs the display kernel driver and the device tree overlay (``dtoverlay=sunfounder-tft35ips``).
-* Writes the display and touch settings into ``/boot/firmware/config.txt``.
-* Installs the ``sf-tft`` command, which provides ``calibrate``, ``cali-test``, ``doctor``, ``touch-map``, and ``uninstall``.
+   Follow :ref:`touch_calibration` to complete it — then the screen is ready to use.
+
+.. note::
+
+   * On Raspberry Pi OS the desktop runs on Wayland, so the 3.5'' screen works as a second display output and the HDMI monitor can stay connected.
+   * On the **Trixie Lite** image there is no desktop: the console is shown on the screen, and the orientation is set with the overlay parameter described in :ref:`screen_rotation`.
+
+What the Installer Changes
+--------------------------
+
+For reference, the installer:
+
+* installs the display driver and the device tree overlay (``dtoverlay=sunfounder-tft35ips``);
+* writes the display and touch settings into ``/boot/firmware/config.txt``;
+* installs the ``sf-tft`` command, which provides ``calibrate``, ``cali-test``, ``doctor``, ``touch-map``, and ``uninstall``.
 
 Self-Check
 ----------
 
-If the screen stays dark, shows an odd image, or touch does not work, run the self-check first:
+If the screen stays dark, shows an odd image, or the touch does not work, run the self-check first:
 
 .. code-block:: bash
 
    sudo sf-tft doctor
 
-It walks through the configuration file, the driver module, the display output, the resolution, the touch device, the calibration state, and the system log. Every item that passes is marked ``[ OK ]``; when an item reports ``[WARN]`` or ``[FAIL]``, follow the hint printed right after it.
+It checks the configuration file, the driver module, the display output, the resolution, the touch device, the calibration state, and the system log, one item at a time. Every item that passes is marked ``[ OK ]``. When an item reports ``[WARN]`` or ``[FAIL]``, follow the hint printed right after it.
 
 Uninstall
 ---------
@@ -79,12 +86,3 @@ To remove the driver and return the system to its previous state:
    sudo sf-tft uninstall
 
 Then reboot. The driver, the overlay, the tools, and the configuration entries are removed, and the system boots on HDMI again.
-
-.. toctree::
-    :maxdepth: 1
-
-    install_driver_rpios
-    install_driver_ubuntu
-    install_driver_kali
-    touch_calibration
-    screen_rotation

@@ -4,10 +4,12 @@
 
 .. _touch_calibration:
 
-Touch Calibration
+4. Touch Calibration
 ===============================================
 
-The screen uses a resistive touch panel, so the first use needs a one-time calibration. The calibration window opens by itself the first time you enter the desktop after installing the driver. You can also open it at any time:
+The touch panel is **resistive**, so it first has to learn where your taps land. This calibration is done once, right after the driver is installed, and the result is kept for the following boots.
+
+The calibration window opens automatically the first time you enter the desktop after installing the driver. You can also open it at any time:
 
 .. code-block:: bash
 
@@ -22,30 +24,34 @@ Calibrate the Touch
       :width: 70%
       :align: center
 
-#. Every tap turns that cross green and sends out a ring, and the progress bar at the top advances by one step.
+#. Every tap turns that cross green and sends out a ring, and the progress bar at the top moves one step forward.
 
 #. After the fourth point ``SAVING...`` is shown. When saving succeeds, the touch test screen opens automatically.
 
-#. Drag your finger across the test screen: a rainbow trail follows the pointer and fades away point by point after a few seconds, which shows how closely the touch tracks your finger. The buttons at the bottom are **Recalibrate** and **Done**.
+#. Draw anything on the test screen with the included touch pen (your fingertip works too). A rainbow-coloured trail follows the pen tip and fades away after a few seconds, so you can see how closely the touch follows your pen. The buttons at the bottom are **Recalibrate** and **Done**.
 
    .. image:: img/tft_calibration_test.png
       :width: 70%
       :align: center
 
-#. Tap **Done** to close the window. Touch is ready to use.
+#. Tap **Done** to close the window. The touch is ready to use.
+
+.. tip::
+
+   If the calibration window does not open after the reboot, run ``sudo sf-tft calibrate`` in a terminal.
 
 Test the Touch Without Recalibrating
 ------------------------------------
 
-If you only want to check whether the touch is following your finger, run:
+If you only want to check whether the touch follows your pen, run:
 
 .. code-block:: bash
 
    sudo sf-tft cali-test
 
-The test screen opens directly; tap **Recalibrate** there if you decide to calibrate again.
+The test screen opens directly. Tap **Recalibrate** there if you decide to calibrate again.
 
 .. note::
 
-   * Calibrate in the orientation you are going to use. If you later rotate the screen (see :ref:`screen_rotation`), the touch coordinates are rotated with it; recalibrate once if the pointer drifts away from your finger.
+   * Calibrate in the orientation you are going to use. If you rotate the screen later (see :ref:`screen_rotation`), the touch coordinates rotate with it; calibrate once more if the pointer drifts away from your pen.
    * The calibration values are stored by the driver, so they survive a reboot. They are removed when you run ``sudo sf-tft uninstall``.
