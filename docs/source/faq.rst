@@ -19,12 +19,31 @@ How do I open a terminal on the Raspberry Pi?
 
 Everything in this guide is typed into that terminal window. Copy a command, paste it, and press **Enter**.
 
-Can this screen work on Ubuntu, Kali Linux, or RetroPie?
+Can this screen work on Ubuntu and Kali Linux?
 -----------------------------------------------------------------
 
-The unified driver supports **Raspberry Pi OS**, **Ubuntu for Raspberry Pi**, and **Kali Linux**. RetroPie is not a supported target of the current driver (v1.0.10); please use one of the three systems above.
+The unified driver supports **Raspberry Pi OS**, **Ubuntu for Raspberry Pi**, and **Kali Linux**.
 
-All tested systems are 64-bit: Raspberry Pi OS (Trixie Desktop / Lite, Bookworm Desktop), Ubuntu 26.10, and Kali Linux 2026.3 — on Raspberry Pi 5, 4B, 3B / 3B+, and Zero 2 W. The full matrix is in :doc:`/compatible_os`.
+All tested systems are 64-bit. Raspberry Pi OS (Trixie Desktop / Lite, Bookworm Desktop) works on every supported board. Ubuntu Desktop 26.10 is only available for Raspberry Pi 5 and 4B, and neither Ubuntu nor Kali is available for the Zero 2 W. The full matrix is in :doc:`/compatible_os`.
+
+I use a system that is not listed. Will the screen work?
+----------------------------------------------------------------
+
+We have only tested the 64-bit images listed in :doc:`/compatible_os`. Another system or version may work as well, but we cannot promise it.
+
+If the screen does not work on your system, please send us your system and kernel version. Run these two commands in a terminal:
+
+.. code-block:: bash
+
+   cat /etc/os-release
+   uname -r
+
+and send us the output:
+
+* ``cat /etc/os-release`` shows the operating system name and version.
+* ``uname -r`` shows the kernel version.
+
+With these two lines we can check whether your system is supported, and if it is not, we will try to adapt the driver to it.
 
 Why does my screen stay black or white after powering on?
 --------------------------------------------------------------------

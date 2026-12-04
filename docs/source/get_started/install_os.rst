@@ -11,17 +11,10 @@ A Raspberry Pi has no built-in storage: it starts from a **microSD card**. So th
 
 You will do it with **Raspberry Pi Imager**, a free tool for Windows, macOS, and Linux. It downloads the system, writes it to the card, and sets up things like Wi-Fi and the login for you.
 
-.. note::
-
-   Writing the image **erases everything** on the microSD card. Back up any files you still need before you start.
-
-Supported Models and OS Versions
+1. Supported Models and OS Versions
 -------------------------------------
 
-.. warning::
-
-   * This guide applies only to the models and OS versions listed below.
-   * Using other versions may cause the 3.5'' IPS screen to not work properly after driver installation.
+This guide applies only to the models and OS versions listed below. Using other versions may cause the 3.5'' IPS screen to not work properly after driver installation.
 
 * **Supported models**: Raspberry Pi 5, Raspberry Pi 4 Model B, Raspberry Pi 3B / 3B+, Raspberry Pi Zero 2 W
 
@@ -33,17 +26,12 @@ Supported Models and OS Versions
   - **Kali Linux (64-bit)**
   - **Ubuntu Desktop 26.10 (64-bit)**
 
-    All of these systems work on Raspberry Pi 5, 4B, 3B / 3B+, and Zero 2 W. The tested combinations are listed in :doc:`/compatible_os`.
+Raspberry Pi OS works on every supported board. Ubuntu Desktop 26.10 and Kali are not available for the Zero 2 W, and Ubuntu Desktop is only published for Raspberry Pi 5 and 4B — see the matrix in :doc:`/compatible_os`.
 
-Required Components
-------------------------------
-
-* A computer (Windows, macOS, or Linux) with an SD card reader
-* A microSD card (16GB or larger; recommended: SanDisk, Samsung)
 
 -------------------
 
-1. Install Raspberry Pi Imager
+2. Install Raspberry Pi Imager
 -------------------------------------------
 
 #. Visit the official Raspberry Pi Imager download page: |link_rpi_imager| and download the version for your computer.
@@ -58,7 +46,7 @@ Required Components
 
 --------------------------------------
 
-2. Flash the OS to the microSD Card
+3. Flash the OS to the microSD Card
 ------------------------------------------------
 
 #. Insert the microSD card into your computer with a card reader. Back up any important data first — the card will be erased.
@@ -104,7 +92,7 @@ Required Components
 
 .. _imager_custom:
 
-3. OS Customisation Settings
+4. OS Customisation Settings
 ------------------------------------------
 
 .. tip::
@@ -183,7 +171,7 @@ Required Components
 
 -------------------
 
-4. Write the OS Image
+5. Write the OS Image
 -----------------------------
 
 #. Review your settings and click **WRITE**.

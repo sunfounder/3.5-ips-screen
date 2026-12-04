@@ -16,6 +16,10 @@ Before You Start
 #. Plug the screen onto the 40-pin GPIO header and press it down until it is fully seated.
 #. Power the Raspberry Pi back on and boot into **Raspberry Pi OS**, **Ubuntu**, or **Kali Linux**.
 
+.. image:: img/connect_all_rpios.jpg
+   :width: 600
+   :align: center
+
 The Raspberry Pi must be connected to the internet while you install, because the installer downloads the driver.
 
 Install the Driver

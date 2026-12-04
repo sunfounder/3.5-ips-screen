@@ -15,7 +15,6 @@ Required Components
 * **Raspberry Pi**
 
   * **Compatible models**: Raspberry Pi 5, Raspberry Pi 4 Model B, Raspberry Pi 3B / 3B+, and Raspberry Pi Zero 2 W
-  * A 40-pin GPIO header is required. The Zero 2 W is usually shipped without one, so it has to be soldered on first.
   * Other models (such as Raspberry Pi Zero, Pi 1, and Pi 2) are not officially supported. See :doc:`/compatible_os`.
 
   .. image:: img/need_pi.jpg
