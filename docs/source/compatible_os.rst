@@ -5,118 +5,58 @@
 
 .. _compatible_os:
 
-Compatible Systems and Raspberry Pi Boards
+対応システムと Raspberry Pi ボード
 ===============================================
 
-.. note::
+3.5'' IPS スクリーンは SunFounder の統合ドライバー（現在 **v1.0.10** ）で動作します。ドライバーが OS とカーネルを判別するため、同じインストールコマンドがすべての対応構成で使えます。
 
-   * 表格中的 compatibility tests were conducted on **2026.3.17**.  
+以下は 64 ビットイメージを使ったテスト結果です:
 
-.. note::
-
-    * For the **Raspberry Pi OS**: 
-
-      - If you are using a **Raspberry Pi 4 or 5**, please Go to Raspberry Pi Imager to install the latest Trixie system (released:2025-10-1).     
-      - If you are using a **Raspberry Pi 3B/3B+ or Zero 2W**, please visit |link_bullseye| to download it.
-      - Not yet adapted for the Raspberry Pi Zero W. 
-
-    * For **Ubuntu** system, please Go to Raspberry Pi Imager and select either **Ubuntu Desktop 24.04 LTS (64 bit)** or **Ubuntu Server 24.04 LTS (64 bit)**.
-    
-    * For **Kali Linux** system, please visit |link_kali_202503| to download it.
-
-    * For the **Retropie** system, please download the version for your Raspberry Pi (not Pi 5) from the |link_retropie| .
-
-.. list-table:: 3.5'' IPS Screen Compatibility
+.. list-table::
    :header-rows: 1
-   :widths: 20 35 15 30
+   :widths: 30 16 16 16 16
 
-   * - Raspberry Pi
-     - Operating System
-     - IPS Screen
-     - Notes
-   * - Pi 5
-     - Raspberry Pi OS (Trixie 64-bit)
+   * - OS（64 ビット）
+     - Pi 5
+     - Pi 4B
+     - Pi 3B / 3B+
+     - Zero 2 W
+   * - Raspberry Pi OS Trixie（Desktop / Lite）
      - ✔
-     - Fully compatible; recommended
-   * - Pi 5
-     - Raspberry Pi OS (Bookworm 64-bit)
      - ✔
-     - Works; run ``startx`` after driver install
-   * - Pi 4
-     - Raspberry Pi OS (Trixie 64-bit)
      - ✔
-     - Fully compatible
-   * - Pi 4
-     - Raspberry Pi OS (Bookworm 64-bit)
      - ✔
-     - Stable; dual display supported
-   * - Pi 4
-     - Ubuntu 24.04 (Desktop)
+   * - Raspberry Pi OS Bookworm（Desktop）
      - ✔
-     - Works with manual driver setup
-   * - Pi 4
-     - Ubuntu Server 24.04
+     - ✔
+     - ✔
+     - ✔
+   * - Kali Linux 2026.3（X11 デスクトップ）
+     - ✔
+     - ✔
+     - ✔
      - ✘
-     - No GUI; screen not supported
-   * - Pi 4
-     - Kali Linux (2025)
-     - ✘
-     - Black screen after driver install
-   * - Pi 4
-     - RetroPie
+   * - Ubuntu 26.10（Desktop）
      - ✔
-     - Fully supported
+     - ✔
+     - ✘
+     - ✘
 
+.. note::
 
-.. .. list-table::
-..     :header-rows: 1
+   * ここにないシステムやバージョンは未検証です。画面が動作しない場合は、OS とカーネルのバージョンをお知らせください（:``/faq`` 参照）。
+   * ドライバーのインストール中は Raspberry Pi をインターネットに接続する必要があります。
 
-..     * - System / Board
-..       - Pi 5
-..       - Pi 4B
-..     * - Raspberry Pi OS
-..       - #. Trixie Desktop 64bit (released: 2025-12-04)
-..         #. Bookwarm Desktop 64bit(released: 2025-11-24, 2025-05-13, 2025-05-06)
-..       - #. Trixie Desktop 64bit (released: 2025-12-04)
-..         #. Bookwarm Desktop 64bit(released: 2025-11-24, 2025-05-13, 2025-05-06)
+どれを選べばよいか
+------------------
 
-..     * - RetroPie
-..       - No related system
-..       - Yes (No touch)
-..     * - Kali Linux
-..       - Yes, kali-linux-2025.3-raspberry-pi-arm64
-..       - Yes, kali-linux-2025.3-raspberry-pi-arm64
-..     * - Ubuntu
-..       - Yes, 
-..       - Yes, Ubuntu Desktop 24.04.4 LTS
-    
+* **Raspberry Pi が初めての方**: **Raspberry Pi OS Trixie Desktop（64 ビット）** をおすすめします。このマニュアルはこのシステムを前提に書かれています。
+* **デスクトップのない軽量なシステムが必要な場合**: **Trixie Lite** を選んでください。画面にはコンソールが表示されます。
+* **Ubuntu や Kali をお使いの方**: Ubuntu Desktop は Raspberry Pi 5 と 4B で動作します。Kali は 3B / 3B+ でも動作しますが、Zero 2 W では動作しません。Kali では同時に 1 つの画面しか使えません。
 
-.. .. list-table::
-..     :header-rows: 1
+次のステップ
+------------
 
-..     * - System / Board
-..       - Pi 5
-..       - Pi 4B
-..       - Pi 3B/3B+
-..       - Pi Zero 2 W
-..     * - Raspberry Pi OS
-..       - Yes, Debian Trixie 64bit system (released:2025-10-1)
-..       - Yes, Debian Trixie 64bit system (released:2025-10-1)
-..       - Yes, Bullseye OS 2022-09-06-raspios-bullseye
-..       - Yes, Bullseye OS 2022-09-06-raspios-bullseye
-..     * - RetroPie
-..       - No related system
-..       - Yes (No touch)
-..       - Yes (No touch)
-..       - Yes (No touch)
-..     * - Kali Linux
-..       - Yes, kali-linux-2025.3-raspberry-pi-arm64
-..       - Yes, kali-linux-2025.3-raspberry-pi-arm64
-..       - Yes, kali-linux-2025.3-raspberry-pi-arm64
-..       - NO
-..     * - Ubuntu
-..       - Yes, Ubuntu Desktop/Server 64bit 25.04
-..       - Yes, Ubuntu Desktop/Server 64bit 25.04
-..       - Yes, Ubuntu Server 64bit 25.04/Ubuntu Server 64bit 24.04.2 LTS
-..       - Yes, Ubuntu Server 64bit 25.04/Ubuntu Server 64bit 24.04.2 LTS
- 
+* ハードウェアの準備: :``/get_started/need_components``
+* OS のインストール: :``/get_started/install_os``
+* ドライバーのインストール: :``install_driver``

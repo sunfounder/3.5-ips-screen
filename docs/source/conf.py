@@ -40,6 +40,9 @@ html_theme_options = {
     'flyout_display': 'attached'
 }
 
+# Prefix automatic section labels with the document name to keep them unique.
+autosectionlabel_prefix_document = True
+
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
 
@@ -55,7 +58,6 @@ exclude_patterns = []
 # a list of builtin themes.
 #
 html_theme = 'sphinx_rtd_theme'
-html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
 
 
 # SunFounder logo

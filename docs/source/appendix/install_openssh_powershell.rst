@@ -18,7 +18,7 @@
 PowerShell を使用して OpenSSH をインストールする
 =======================================================
 
-``ssh <username>@<hostname>.local`` （または ``ssh <username>@<IP address>``）を使用して Raspberry Pi に接続しようとした際、次のエラーメッセージが表示される場合があります。
+``ssh <username>@<hostname>.local`` （または ``ssh <username>@<IP address>`` ）を使用して Raspberry Pi に接続しようとした際、次のエラーメッセージが表示される場合があります。
 
     .. code-block::
 
@@ -65,7 +65,7 @@ PowerShell を使用して OpenSSH をインストールする
 
     .. warning:: 
 
-        上記の表示が出ない場合は、Windows システムが依然として古いため、:ref:`login_windows` のようなサードパーティ製 SSH ツールの使用を推奨します。
+        上記の表示が出ない場合は、Windows システムが依然として古いため、:``login_windows`` のようなサードパーティ製 SSH ツールの使用を推奨します。
 
 #. PowerShell を再起動し、再度管理者として実行してください。これで ``ssh`` コマンドを使って Raspberry Pi にログインできるようになります。プロンプトが表示されたら、事前に設定したパスワードを入力してください。
 

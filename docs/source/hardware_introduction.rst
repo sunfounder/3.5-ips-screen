@@ -44,6 +44,10 @@
       - 132 × 96 × 40（mm）
     * - 製品重量（パッケージ含む）
       - 93.8 g
+    * - ピンヘッダー
+      - 40 ピン。Raspberry Pi の 40 ピンヘッダーと同じ並び順
+    * - EDID 情報
+      - メーカー SFN、モデル MHS35-IPS、480×320@30 モードを内蔵
 
 **インターフェース定義**
 
@@ -104,3 +108,22 @@
 .. image:: img/3.5_ips_fan_pins.png
   :width: 400
   :align: center
+
+
+**同梱物**
+
+.. list-table::
+    :header-rows: 0
+    :widths: 40 60
+
+    * - 3.5'' IPS タッチスクリーン
+      - × 1
+    * - クイックスタートカード
+      - × 1（インストールコマンドとチュートリアルの QR コード）
+    * - タッチペン
+      - × 1（抵抗膜式タッチパネル用）
+
+パッケージサイズ 132 × 96 × 40 mm、パッケージ込み重量 93.8 g。
+
+* チュートリアル: https://docs.sunfounder.com/projects/35-ips-screen/
+* ドライバーのリポジトリ: https://github.com/sunfounder/sunfounder-tft35ips

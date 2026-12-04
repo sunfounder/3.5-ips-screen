@@ -2,72 +2,78 @@
    :start-after: start_hello_message
    :end-before: end_hello_message
 
-1. そのほかに必要なもの
+1. ほかに必要なもの
 ===============================
 
-本スクリーンを使用する前に、必要なハードウェアを準備しましょう。
+画面を使い始める前に、必要なハードウェアを準備します。
 
-必須コンポーネント
+画面本体は 40 ピンの GPIO ヘッダーに直接差し込むだけなので、ケーブルもハンダ付けも不要です。パッケージには **タッチペン** が 1 本付属しています。
+
+必要な部品
 ------------------------------
 
 * **Raspberry Pi**
 
-  * **対応モデル**：Raspberry Pi 5、Raspberry Pi 4 Model B
-  * 上記以外のモデルは対応していません。
+  * **対応モデル**: Raspberry Pi 5、Raspberry Pi 4 Model B、Raspberry Pi 3B / 3B+、Raspberry Pi Zero 2 W
+  * その他のモデル（Raspberry Pi Zero、Pi 1、Pi 2 など）は正式にはサポートしていません。詳しくは :``/compatible_os`` をご覧ください。
 
   .. image:: img/need_pi.jpg
 
 * **電源アダプター**
 
-  Raspberry Piのモデルによって必要な電源仕様が異なります。  
-  安定した動作のため、公式電源アダプターの使用を推奨します。
+  Raspberry Pi のモデルごとに必要な電源が異なります。  
+  安定動作のため、純正の電源アダプターをおすすめします:
 
-  * **Raspberry Pi 5**：推奨：**5V 5A USB-C電源（公式27W PSU）**  
-    USB-C Power Delivery（PD）対応充電器でも、十分な電流を供給できるものであれば使用可能です。
+  * **Raspberry Pi 5**: **5V 5A USB-C 電源** （純正 27W）。USB-C PD 対応の充電器でも、十分な電流が供給できれば使用できます。
 
-  * **Raspberry Pi 4 Model B**：推奨：**5V 3A USB-C電源（公式15W PSU）**  
-    USB-C PDまたはQC 2.0対応の急速充電器も使用可能です。
+  * **Raspberry Pi 4 Model B**: **5V 3A USB-C 電源** （純正 15W）。USB-C PD や QC 2.0 の急速充電器も使用できます。
+
+  * **Raspberry Pi 3B / 3B+**: **5V 2.5A Micro-USB 電源** （純正 12.5W）。
+
+  * **Raspberry Pi Zero 2 W**: **5V 2A Micro-USB 電源** 。
 
   .. image:: img/need_power.png
     :width: 400
 
-* **microSDカード**
+* **microSD カード**
 
-  Raspberry Piには内蔵ストレージがありません。  
-  **microSDカード** にOSとデータを保存して起動します。
+  Raspberry Pi には内部ストレージがありません。起動もデータの保存も **microSD カード** で行います。
 
   .. image:: img/need_sd.jpg
     :width: 200
 
-  * 最小容量： **16GB**
-  * 推奨容量： **32GB以上** （パフォーマンスと安定性向上のため）
-  * 推奨ブランド： **SanDisk**、 **Samsung**
+  * 最小: **16GB**
+  * 推奨: **32GB** 以上（性能と安定性のため）
+  * おすすめのブランド: **SanDisk** 、**Samsung**
 
-オプションコンポーネント
+  .. note::
+
+     ドライバーのインストールでは、起動設定（``/boot/firmware/config.txt`` ）、デバイスツリーオーバーレイを変更し、カーネルモジュールを読み込みます。新しく書き込んだカードから始めるのがおすすめです。問題が起きた場合は、``sudo sf-tft uninstall`` と再起動で元に戻せます。
+
+任意の部品
 ------------------------
 
-必須ではありませんが、以下の周辺機器があるとセットアップやトラブルシューティングが容易になります：
+必須ではありませんが、セットアップとトラブルシューティングがぐっと楽になります。
 
-* **モニター（HDMI対応ディスプレイまたはテレビ）**
+* **モニター（HDMI またはテレビ）**
 
-  初心者の方には、HDMI入力に対応したディスプレイの使用を強く推奨します。  
-  システム設定やGUI操作が簡単になります。
+  初心者の方には HDMI 入力のあるディスプレイを強くおすすめします。システムの設定やグラフィカルなアプリの操作が格段に楽になります。
 
   .. image:: img/need_screen.png
     :width: 400
 
-* **Micro HDMIケーブル**
+* **HDMI ケーブル**
 
-  * Raspberry Pi 4BおよびRaspberry Pi 5は、ディスプレイ接続に **Micro HDMIケーブル** が必要です。  
-  * **HDMI0ポート** （USB-C電源端子に最も近いポート）の使用を推奨します。
+  * Raspberry Pi 4B、Raspberry Pi 5、Zero 2 W は **Micro HDMI ケーブル** 、Raspberry Pi 3B / 3B+ は **通常の HDMI ケーブル** が必要です。
+  * Raspberry Pi 4B / 5 では **HDMI0** （USB-C 電源端子に近い方）の使用をおすすめします。
 
   .. image:: img/need_hdmi.png
     :width: 400
 
 * **キーボードとマウス**
 
-  * 初期セットアップ時に非常に便利です。  
-  * 後からSSHやVNCでのリモート操作に切り替えることも可能ですが、初心者にはUSBまたはワイヤレスのキーボードとマウスの使用を推奨します。
+  * OS の初期設定では特に役立ちます。
+  * 後から SSH / VNC に切り替えることもできますが、初心者の方には USB またはワイヤレスのキーボードとマウスをおすすめします。
 
   .. image:: img/need_keyboard_mouse.png
     :width: 500
