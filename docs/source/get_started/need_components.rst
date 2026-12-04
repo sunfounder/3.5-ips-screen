@@ -48,7 +48,7 @@ Benötigte Komponenten
 
   .. note::
 
-     Die Treiberinstallation verändert die Boot-Konfiguration (`/boot/firmware/config.txt`), das Device-Tree-Overlay und lädt ein Kernelmodul. Am besten starten Sie mit einer frisch beschriebenen Karte. Falls etwas schiefgeht, können Sie mit `sudo sf-tft uninstall` und einem Neustart jederzeit zurück.
+     Die Treiberinstallation verändert die Boot-Konfiguration (``/boot/firmware/config.txt``), das Device-Tree-Overlay und lädt ein Kernelmodul. Am besten starten Sie mit einer frisch beschriebenen Karte. Falls etwas schiefgeht, können Sie mit ``sudo sf-tft uninstall`` und einem Neustart jederzeit zurück.
 
 Optionale Komponenten
 ------------------------

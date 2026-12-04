@@ -40,8 +40,8 @@ Wenn der Bildschirm bei Ihnen nicht funktioniert, senden Sie uns bitte System- u
 
 und schicken Sie uns die Ausgabe:
 
-* `cat /etc/os-release` zeigt Name und Version des Betriebssystems.
-* `uname -r` zeigt die Kernelversion.
+* ``cat /etc/os-release`` zeigt Name und Version des Betriebssystems.
+* ``uname -r`` zeigt die Kernelversion.
 
 Mit diesen zwei Zeilen können wir prüfen, ob Ihr System unterstützt wird, und es andernfalls anpassen.
 
@@ -65,7 +65,7 @@ Beginnen Sie immer mit dem Selbsttest:
 
    sudo sf-tft doctor
 
-Er prüft nacheinander Konfigurationsdatei, Treibermodul, Display-Ausgang, Auflösung, Touch-Gerät, Kalibrierstatus und Systemprotokoll und gibt zu jedem Punkt, der `[WARN]` oder `[FAIL]` meldet, einen Hinweis aus.
+Er prüft nacheinander Konfigurationsdatei, Treibermodul, Display-Ausgang, Auflösung, Touch-Gerät, Kalibrierstatus und Systemprotokoll und gibt zu jedem Punkt, der ``[WARN]`` oder ``[FAIL]`` meldet, einen Hinweis aus.
 
 Kann ich den 3,5''-Bildschirm gleichzeitig mit einem HDMI-Monitor verwenden?
 ----------------------------------------------------------------------------
@@ -77,7 +77,7 @@ Unter **Kali** nutzt der Treiber den fbdev-Einzelbildschirmmodus, es kann also i
 Warum ist die Ausrichtung des Bildschirms falsch?
 -------------------------------------------------
 
-Der Bildschirm verlässt das Werk in der 180°-Ausrichtung (Querformat). Drehen Sie ihn in den Desktop-Einstellungen, mit `wlr-randr` oder über den Overlay-Parameter in `config.txt`. Befehle und Werte stehen unter :ref:`screen_rotation`.
+Der Bildschirm verlässt das Werk in der 180°-Ausrichtung (Querformat). Drehen Sie ihn in den Desktop-Einstellungen, mit ``wlr-randr`` oder über den Overlay-Parameter in ``config.txt``. Befehle und Werte stehen unter :ref:`screen_rotation`.
 
 Die Touch-Position stimmt nicht genau. Was kann ich tun?
 --------------------------------------------------------
@@ -112,12 +112,12 @@ GNOME kann Touch-Ereignisse an ein anderes Display weitergeben. Binden Sie das T
 
 Die Zuordnung bleibt nach einem Neustart erhalten, der Schritt ist also nur einmal nötig.
 
-Was tun bei `git not found` oder Netzwerkfehlern während der Installation?
---------------------------------------------------------------------------
+Was tun bei ``git not found`` oder Netzwerkfehlern während der Installation?
+----------------------------------------------------------------------------
 
 * Stellen Sie sicher, dass der Raspberry Pi mit dem Internet verbunden ist.
-* Das Installationsskript installiert `git` automatisch, `curl` muss aber vorher vorhanden sein (siehe :ref:`install_driver`).
-* Ist das Netzwerk eingeschränkt, führen Sie zuerst `sudo apt update` aus und versuchen Sie es dann erneut.
+* Das Installationsskript installiert ``git`` automatisch, ``curl`` muss aber vorher vorhanden sein (siehe :ref:`install_driver`).
+* Ist das Netzwerk eingeschränkt, führen Sie zuerst ``sudo apt update`` aus und versuchen Sie es dann erneut.
 
 Wie deinstalliere ich den Treiber?
 ----------------------------------
@@ -126,7 +126,7 @@ Wie deinstalliere ich den Treiber?
 
    sudo sf-tft uninstall
 
-Starten Sie danach neu. Treiber, Device-Tree-Overlay, die `sf-tft`-Werkzeuge und die vom Installationsskript hinzugefügten Konfigurationseinträge werden entfernt, und das System startet wieder auf HDMI.
+Starten Sie danach neu. Treiber, Device-Tree-Overlay, die ``sf-tft``-Werkzeuge und die vom Installationsskript hinzugefügten Konfigurationseinträge werden entfernt, und das System startet wieder auf HDMI.
 
 Warum läuft der Lüfter ständig? Kann er per Software gesteuert werden?
 -----------------------------------------------------------------------
@@ -146,7 +146,7 @@ Probleme beim Fernzugriff
 * **ssh: Could not resolve hostname ...**
 
   * Prüfen Sie, ob der Hostname korrekt ist.
-  * Falls es weiterhin nicht funktioniert, verwenden Sie statt `<hostname>.local` die IP-Adresse Ihres Raspberry Pi.
+  * Falls es weiterhin nicht funktioniert, verwenden Sie statt ``<hostname>.local`` die IP-Adresse Ihres Raspberry Pi.
 
 * **The term 'ssh' is not recognized... (Windows)**
 

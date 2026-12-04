@@ -27,11 +27,11 @@ Im Desktop drehen (empfohlen)
 
       wlr-randr --output SPI-1 --transform 90
 
-   Ersetzen Sie `90` durch `0`, `180` oder `270`. `0` bedeutet „keine Drehung“.
+   Ersetzen Sie ``90`` durch ``0``, ``180`` oder ``270``. ``0`` bedeutet „keine Drehung“.
 
    .. note::
 
-      `SPI-1` ist der Ausgangsname in einer Standardkonfiguration. Meldet der Befehl einen unbekannten Ausgang, führen Sie `wlr-randr` allein aus, suchen Sie den Namen, der mit `SPI` beginnt, und verwenden Sie diesen.
+      ``SPI-1`` ist der Ausgangsname in einer Standardkonfiguration. Meldet der Befehl einen unbekannten Ausgang, führen Sie ``wlr-randr`` allein aus, suchen Sie den Namen, der mit ``SPI`` beginnt, und verwenden Sie diesen.
 
 #. Damit die Ausrichtung jeden Start übersteht, ergänzen Sie den Befehl in der Autostart-Datei des Desktops:
 
@@ -56,19 +56,19 @@ Unter Kali funktionieren die Drehwerkzeuge des Desktops mit diesem Treiber nicht
 Im Treiber drehen (Lite-Image, Kali oder hochkant ab Start)
 -----------------------------------------------------------
 
-#. Öffnen Sie `/boot/firmware/config.txt` in einem Editor:
+#. Öffnen Sie ``/boot/firmware/config.txt`` in einem Editor:
 
    .. code-block:: bash
 
       sudo nano /boot/firmware/config.txt
 
-#. Suchen Sie die Overlay-Zeile des Bildschirms und ändern Sie den Wert von `rotate`:
+#. Suchen Sie die Overlay-Zeile des Bildschirms und ändern Sie den Wert von ``rotate``:
 
    .. code-block:: text
 
       dtoverlay=sunfounder-tft35ips,rotate=90
 
-#. Speichern Sie (`Ctrl + O`, dann `Enter`), verlassen Sie den Editor (`Ctrl + X`) und starten Sie neu.
+#. Speichern Sie (``Ctrl + O``, dann ``Enter``), verlassen Sie den Editor (``Ctrl + X``) und starten Sie neu.
 
 Mögliche Werte:
 

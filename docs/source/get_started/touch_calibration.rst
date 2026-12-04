@@ -26,7 +26,7 @@ Touch kalibrieren
 
 #. Jede Berührung färbt das Kreuz grün und schickt einen Ring nach außen; der Fortschrittsbalken oben rückt einen Schritt weiter.
 
-#. Nach dem vierten Punkt erscheint `SAVING...`. War das Speichern erfolgreich, öffnet sich automatisch der Touch-Test.
+#. Nach dem vierten Punkt erscheint ``SAVING...``. War das Speichern erfolgreich, öffnet sich automatisch der Touch-Test.
 
 #. Zeichnen Sie mit dem beiliegenden Touch-Stift (der Finger geht auch) irgendetwas auf die Testfläche. Ein regenbogenfarbener Strich folgt der Stiftspitze und verschwindet nach einigen Sekunden wieder – so sehen Sie, wie genau der Touch folgt. Unten befinden sich die Schaltflächen **Recalibrate** und **Done**.
 
@@ -38,7 +38,7 @@ Touch kalibrieren
 
 .. tip::
 
-   Öffnet sich das Kalibrierfenster nach dem Neustart nicht, führen Sie im Terminal `sudo sf-tft calibrate` aus.
+   Öffnet sich das Kalibrierfenster nach dem Neustart nicht, führen Sie im Terminal ``sudo sf-tft calibrate`` aus.
 
 Touch testen, ohne neu zu kalibrieren
 -------------------------------------
@@ -54,4 +54,4 @@ Der Testbildschirm öffnet sich direkt. Tippen Sie dort auf **Recalibrate**, wen
 .. note::
 
    * Kalibrieren Sie in der Ausrichtung, in der Sie den Bildschirm verwenden. Drehen Sie ihn später (siehe :ref:`screen_rotation`), werden die Touch-Koordinaten mitgedreht; kalibrieren Sie einmal neu, falls der Zeiger vom Stift abweicht.
-   * Die Kalibrierwerte speichert der Treiber, sie überstehen also einen Neustart. Beim `sudo sf-tft uninstall` werden sie entfernt.
+   * Die Kalibrierwerte speichert der Treiber, sie überstehen also einen Neustart. Beim ``sudo sf-tft uninstall`` werden sie entfernt.

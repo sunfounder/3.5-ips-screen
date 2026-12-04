@@ -113,8 +113,8 @@ Benötigte Komponenten
 
 #. **Hostname festlegen**
 
-   * Geben Sie Ihrem Raspberry Pi einen eindeutigen Namen, zum Beispiel `my-pi`.
-   * Erreichbar ist er später als `hostname.local`, zum Beispiel `my-pi.local`.
+   * Geben Sie Ihrem Raspberry Pi einen eindeutigen Namen, zum Beispiel ``my-pi``.
+   * Erreichbar ist er später als ``hostname.local``, zum Beispiel ``my-pi.local``.
 
    .. image:: img/imager_custom_hostname.png
       :width: 90%

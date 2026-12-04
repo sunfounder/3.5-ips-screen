@@ -7,7 +7,7 @@
 3. Treiber installieren
 =============================================
 
-Der Bildschirm braucht einen Treiber, bevor er etwas anzeigen kann. SunFounder stellt ein Installationsskript bereit, das unter **Raspberry Pi OS**, **Ubuntu** und **Kali Linux** funktioniert: Es erkennt System und Kernel, lädt den passenden Treiber, installiert ihn und schreibt die Konfiguration. Zusätzlich wird das Werkzeug `sf-tft` installiert, mit dem Sie später den Touch kalibrieren, den Bildschirm drehen, einen Selbsttest ausführen oder alles deinstallieren können.
+Der Bildschirm braucht einen Treiber, bevor er etwas anzeigen kann. SunFounder stellt ein Installationsskript bereit, das unter **Raspberry Pi OS**, **Ubuntu** und **Kali Linux** funktioniert: Es erkennt System und Kernel, lädt den passenden Treiber, installiert ihn und schreibt die Konfiguration. Zusätzlich wird das Werkzeug ``sf-tft`` installiert, mit dem Sie später den Touch kalibrieren, den Bildschirm drehen, einen Selbsttest ausführen oder alles deinstallieren können.
 
 Vorbereitung
 ------------
@@ -23,7 +23,7 @@ Treiber installieren
 
 #. Öffnen Sie ein **Terminal** auf dem Raspberry Pi (oder verbinden Sie sich per SSH).
 
-#. Prüfen Sie, ob `curl` vorhanden ist. Raspberry Pi OS bringt es mit; unter Ubuntu und Kali müssen Sie es eventuell zuerst installieren:
+#. Prüfen Sie, ob ``curl`` vorhanden ist. Raspberry Pi OS bringt es mit; unter Ubuntu und Kali müssen Sie es eventuell zuerst installieren:
 
    .. code-block:: bash
 
@@ -37,7 +37,7 @@ Treiber installieren
 
 #. Warten Sie, bis das Skript fertig ist. Es erkennt System und Kernel, lädt den passenden Treiber und schreibt die Konfiguration. Während des Laufs müssen Sie nichts eingeben.
 
-#. Am Ende fragt das Skript, ob neu gestartet werden soll. Geben Sie `y` ein und drücken Sie **Enter**; der Raspberry Pi startet selbst neu.
+#. Am Ende fragt das Skript, ob neu gestartet werden soll. Geben Sie ``y`` ein und drücken Sie **Enter**; der Raspberry Pi startet selbst neu.
 
 #. Nach dem Neustart erscheint der Desktop auf dem 3,5''-Bildschirm, und die Touch-Kalibrierung öffnet sich automatisch:
 
@@ -57,9 +57,9 @@ Was das Skript verändert
 
 Zur Information: Das Skript
 
-* installiert den Display-Treiber und das Device-Tree-Overlay (`dtoverlay=sunfounder-tft35ips`);
-* schreibt die Anzeige- und Touch-Einstellungen in `/boot/firmware/config.txt`;
-* installiert den Befehl `sf-tft` mit `calibrate`, `cali-test`, `doctor`, `touch-map` und `uninstall`.
+* installiert den Display-Treiber und das Device-Tree-Overlay (``dtoverlay=sunfounder-tft35ips``);
+* schreibt die Anzeige- und Touch-Einstellungen in ``/boot/firmware/config.txt``;
+* installiert den Befehl ``sf-tft`` mit ``calibrate``, ``cali-test``, ``doctor``, ``touch-map`` und ``uninstall``.
 
 Selbsttest
 ----------
@@ -70,7 +70,7 @@ Bleibt der Bildschirm dunkel, zeigt er ein seltsames Bild oder funktioniert der 
 
    sudo sf-tft doctor
 
-Er prüft nacheinander Konfigurationsdatei, Treibermodul, Display-Ausgang, Auflösung, Touch-Gerät, Kalibrierstatus und Systemprotokoll. Jeder bestandene Punkt wird mit `[ OK ]` markiert. Meldet ein Punkt `[WARN]` oder `[FAIL]`, folgen Sie dem direkt dahinter ausgegebenen Hinweis.
+Er prüft nacheinander Konfigurationsdatei, Treibermodul, Display-Ausgang, Auflösung, Touch-Gerät, Kalibrierstatus und Systemprotokoll. Jeder bestandene Punkt wird mit ``[ OK ]`` markiert. Meldet ein Punkt ``[WARN]`` oder ``[FAIL]``, folgen Sie dem direkt dahinter ausgegebenen Hinweis.
 
 Deinstallation
 --------------
