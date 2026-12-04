@@ -27,11 +27,13 @@ Supported Models and OS Versions
 
 * **Verified OS versions**:
 
-  - **Trixie Desktop (64-bit)** — kernel 6.18.50
-  - **Trixie Lite (64-bit, no desktop)** — kernel 6.18.50
-  - **Bookworm Desktop (64-bit)** — kernel 6.12.109, |link_bookwarm_250513|
+  - **Trixie Desktop (64-bit)**
+  - **Trixie Lite (64-bit, no desktop)**
+  - **Bookworm Desktop (64-bit)**
+  - **Kali Linux (64-bit)**
+  - **Ubuntu Desktop 26.10 (64-bit)**
 
-    Not sure which one to choose? Pick **Trixie Desktop**. It includes the graphical desktop, which makes the next steps much easier. Choose **Lite** only if you do not need a desktop at all.
+    All of these systems work on Raspberry Pi 5, 4B, 3B / 3B+, and Zero 2 W. The tested combinations are listed in :doc:`/compatible_os`.
 
 Required Components
 ------------------------------

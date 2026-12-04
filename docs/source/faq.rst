@@ -9,7 +9,7 @@ Which Raspberry Pi models are supported?
 -------------------------------------------
 
 Raspberry Pi 5, Raspberry Pi 4 Model B, Raspberry Pi 3B / 3B+, and Raspberry Pi Zero 2 W.  
-The full list, including the verified systems and kernels, is in :doc:`/compatible_os`.
+The tested system and board combinations are in :doc:`/compatible_os`.
 
 How do I open a terminal on the Raspberry Pi?
 -----------------------------------------------
@@ -24,20 +24,7 @@ Can this screen work on Ubuntu, Kali Linux, or RetroPie?
 
 The unified driver supports **Raspberry Pi OS**, **Ubuntu for Raspberry Pi**, and **Kali Linux**. RetroPie is not a supported target of the current driver (v1.0.10); please use one of the three systems above.
 
-The verified versions are:
-
-* **Raspberry Pi OS**
-
-  - Trixie Desktop / Lite (64-bit), kernel 6.18.50
-  - Bookworm Desktop (64-bit), kernel 6.12.109
-
-* **Ubuntu**
-
-  - Ubuntu 26.10 for Raspberry Pi, kernel 7.3.0-1003-raspi (supported since driver v1.0.8)
-
-* **Kali Linux**
-
-  - Kali Linux 2026.3 (X11 desktop), kernel 6.12.34
+All tested systems are 64-bit: Raspberry Pi OS (Trixie Desktop / Lite, Bookworm Desktop), Ubuntu 26.10, and Kali Linux 2026.3 — on Raspberry Pi 5, 4B, 3B / 3B+, and Zero 2 W. The full matrix is in :doc:`/compatible_os`.
 
 Why does my screen stay black or white after powering on?
 --------------------------------------------------------------------

@@ -49,16 +49,14 @@ Open **Settings → Displays → Orientation** and choose the direction you want
 
    If that happens, set the orientation in the driver instead (see the next section) and reboot.
 
-**Kali (X11)**
 
-.. code-block:: bash
+Rotate in the Driver (Lite Image, Kali, or Portrait at Boot)
+------------------------------------------------------------
 
-   xrandr --output <output name> --rotate left
+.. note::
 
-Run ``xrandr`` without arguments to list the output names, then replace ``left`` with ``normal``, ``right``, or ``inverted``.
-
-Rotate in the Driver (Lite Image or Portrait at Boot)
------------------------------------------------------
+   * **Kali Linux:** the desktop rotation tools do not work with this driver, so use this method instead.
+   * **Raspberry Pi OS Lite:** there is no desktop, so this is the only way.
 
 #. Open ``/boot/firmware/config.txt`` in an editor:
 

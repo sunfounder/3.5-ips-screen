@@ -23,10 +23,6 @@ Install the Driver
 
 #. Open a **terminal** on the Raspberry Pi (or connect to it over SSH).
 
-   .. tip::
-
-      On the Raspberry Pi OS desktop, click the terminal icon in the taskbar, or press **Ctrl + Alt + T**.
-
 #. Check that ``curl`` is available. Raspberry Pi OS includes it; on Ubuntu and Kali you may have to install it first:
 
    .. code-block:: bash
