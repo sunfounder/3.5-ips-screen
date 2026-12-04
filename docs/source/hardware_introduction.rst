@@ -119,6 +119,8 @@ Auf der Rückseite des Displays befinden sich zwei Lüfter-Pins, an die ein exte
       - × 1
     * - Quick-Start-Karte
       - × 1 (Installationsbefehl und QR-Code zum Tutorial)
+    * - Touch-Stift
+      - × 1 (für das resistive Touchpanel)
 
 Verpackungsgröße 132 × 96 × 40 mm, Gewicht inklusive Verpackung 93,8 g.
 

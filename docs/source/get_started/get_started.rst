@@ -1,15 +1,17 @@
-.. include:: /index.rst
-   :start-after: start_hello_message
-   :end-before: end_hello_message
-
 Erste Schritte
 ===========================
 
-In diesem Abschnitt führen wir Sie durch die grundlegenden Einrichtungsschritte, einschließlich der Vorbereitung der benötigten Komponenten, der Installation des Betriebssystems sowie der Einrichtung des Treibers für das 3,5''-IPS-Display.
+In diesem Abschnitt führen wir Sie durch die Einrichtung von Anfang bis Ende: Hardware vorbereiten, Betriebssystem installieren, Treiber installieren, Touch kalibrieren und – wenn Sie möchten – den Bildschirm drehen.
+
+.. tip::
+
+   Neu beim Raspberry Pi? Arbeiten Sie die fünf Seiten der Reihe nach durch; jede baut auf der vorigen auf. Schritt 1–3 sind Pflicht, Schritt 4 dauert eine Minute, Schritt 5 ist optional.
 
 .. toctree::
-    :maxdepth: 2
+    :maxdepth: 1
     
     need_components
     install_os
     install_driver
+    touch_calibration
+    screen_rotation

@@ -4,56 +4,71 @@
 
 .. _screen_rotation:
 
-Bildschirmrotation
+5. Bildschirm drehen
 ===============================================
 
-Der Bildschirm verlässt das Werk in der Ausrichtung **180°**, also im Querformat 480×320 wie auf den Abbildungen.
+Der Bildschirm verlässt das Werk in der Ausrichtung **180°** – also im Querformat 480×320 wie auf den Abbildungen.
 
-Drehen Sie den Bildschirm nach Möglichkeit im System: Das erfordert weder eine Konfigurationsdatei noch einen Neustart. Nur beim Lite-Image (ohne Desktop) oder wenn der Bildschirm schon beim Start hochkant stehen soll, wird der Treiber-Parameter verwendet.
+Es gibt zwei Wege:
+
+* **Im Desktop** (empfohlen): keine Konfigurationsdatei, kein Neustart.
+* **Im Treiber**: nur beim Lite-Image (ohne Desktop) oder wenn der Bildschirm schon beim Start hochkant stehen soll.
 
 Im Desktop drehen (empfohlen)
 -----------------------------
 
-**Wayland** (Standard-Desktop von Raspberry Pi OS):
+**Raspberry Pi OS (Wayland)**
 
-* Öffnen Sie **Screen Configuration** in den Desktop-Einstellungen und ändern Sie dort die Ausrichtung des Touchscreen-Ausgangs, oder führen Sie aus:
+#. Öffnen Sie das Raspberry-Pi-Menü und wählen Sie **Preferences → Screen Configuration**; stellen Sie dort die Ausrichtung des Touchscreen-Ausgangs ein.
 
-  .. code-block:: bash
+#. Oder führen Sie im Terminal aus:
 
-     wlr-randr --output SPI-1 --transform 90
+   .. code-block:: bash
 
-  Ersetzen Sie ``90`` durch ``0``, ``180`` oder ``270`` für die gewünschte Richtung. Der Ausgangsname ``SPI-1`` kann der Ausgabe von ``wlr-randr`` entnommen werden, falls Ihr System ihn anders benennt.
+      wlr-randr --output SPI-1 --transform 90
 
-* Damit die Ausrichtung jeden Start übersteht, ergänzen Sie den Befehl in der Autostart-Datei des Desktops:
+   Ersetzen Sie `90` durch `0`, `180` oder `270`. `0` bedeutet „keine Drehung“.
 
-  .. code-block:: bash
+   .. note::
 
-     echo "wlr-randr --output SPI-1 --transform 90" >> ~/.config/labwc/autostart
+      `SPI-1` ist der Ausgangsname in einer Standardkonfiguration. Meldet der Befehl einen unbekannten Ausgang, führen Sie `wlr-randr` allein aus, suchen Sie den Namen, der mit `SPI` beginnt, und verwenden Sie diesen.
 
-**X11** (z. B. Kali):
+#. Damit die Ausrichtung jeden Start übersteht, ergänzen Sie den Befehl in der Autostart-Datei des Desktops:
 
-.. code-block:: bash
+   .. code-block:: bash
 
-   xrandr --output <Ausgangsname> --rotate left
+      echo "wlr-randr --output SPI-1 --transform 90" >> `/.config/labwc/autostart
 
-Ohne Argumente listet ``xrandr`` die Ausgangsnamen auf; anstelle von ``left`` können Sie auch ``normal``, ``right`` oder ``inverted`` verwenden.
+**Ubuntu**
 
-Im Treiber drehen (Lite-Image oder hochkant ab Start)
------------------------------------------------------
+Öffnen Sie **Settings → Displays → Orientation** und wählen Sie die gewünschte Richtung.
 
-#. Öffnen Sie ``/boot/firmware/config.txt`` in einem Editor:
+.. warning::
+
+   Der 3,5-Zoll-Bildschirm ist klein. Nach dem Drehen kann das Einstellungsfenster größer als der Bildschirm sein, sodass Sie die Schaltfläche **Apply** nicht mehr erreichen – und dann auch nicht mehr zurückdrehen können.
+
+   Stellen Sie die Ausrichtung in diesem Fall im Treiber ein (nächster Abschnitt) und starten Sie neu.
+
+**Kali Linux**
+
+Unter Kali funktionieren die Drehwerkzeuge des Desktops mit diesem Treiber nicht. Verwenden Sie deshalb die Treiber-Methode im nächsten Abschnitt.
+
+Im Treiber drehen (Lite-Image, Kali oder hochkant ab Start)
+-----------------------------------------------------------
+
+#. Öffnen Sie `/boot/firmware/config.txt` in einem Editor:
 
    .. code-block:: bash
 
       sudo nano /boot/firmware/config.txt
 
-#. Suchen Sie die Overlay-Zeile des Bildschirms und ändern Sie den Wert von ``rotate``:
+#. Suchen Sie die Overlay-Zeile des Bildschirms und ändern Sie den Wert von `rotate`:
 
    .. code-block:: text
 
       dtoverlay=sunfounder-tft35ips,rotate=90
 
-#. Speichern Sie die Datei und starten Sie neu, damit die Änderung wirkt.
+#. Speichern Sie (`Ctrl + O`, dann `Enter`), verlassen Sie den Editor (`Ctrl + X`) und starten Sie neu.
 
 Mögliche Werte:
 
@@ -64,7 +79,7 @@ Mögliche Werte:
    * - Wert
      - Ausrichtung
    * - 0
-     - Gleiche Richtung wie die Stiftleiste (normale Ausrichtung)
+     - Gleiche Richtung wie die Stiftleiste (keine Drehung)
    * - 90
      - 90° im Uhrzeigersinn
    * - 180
@@ -75,4 +90,4 @@ Mögliche Werte:
 .. note::
 
    * Der Overlay-Wert legt die Ausrichtung beim Start fest. Eine später im Desktop vorgenommene Drehung überschreibt ihn bis zum nächsten Neustart.
-   * Kalibrieren Sie den Touch nach dem Drehen einmal neu, falls der Zeiger Ihrem Finger nicht folgt – siehe :ref:`touch_calibration`.
+   * Kalibrieren Sie den Touch nach dem Drehen einmal neu, falls der Zeiger Ihrem Stift nicht folgt – siehe :ref:`touch_calibration`.

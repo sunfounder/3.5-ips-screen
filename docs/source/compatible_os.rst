@@ -8,75 +8,55 @@
 Kompatible Systeme und Raspberry-Pi-Boards
 ===============================================
 
-Der 3,5''-Bildschirm wird vom einheitlichen SunFounder-Treiber (aktuell **v1.0.10**) angesprochen. Der Treiber passt sich an das Betriebssystem und den Kernel an, daher genügt derselbe Installationsbefehl für Raspberry Pi OS, Ubuntu und Kali Linux.
+Der 3,5''-Bildschirm wird vom einheitlichen SunFounder-Treiber (aktuell **v1.0.10**) angesprochen. Der Treiber erkennt Betriebssystem und Kernel selbst, daher funktioniert derselbe Installationsbefehl auf jeder unterstützten Kombination.
+
+Das sind die Ergebnisse unserer Tests mit den 64-Bit-Images:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 16 16 16 16
+
+   * - Betriebssystem (64 Bit)
+     - Pi 5
+     - Pi 4B
+     - Pi 3B / 3B+
+     - Zero 2 W
+   * - Raspberry Pi OS Trixie (Desktop / Lite)
+     - ✔
+     - ✔
+     - ✔
+     - ✔
+   * - Raspberry Pi OS Bookworm (Desktop)
+     - ✔
+     - ✔
+     - ✔
+     - ✔
+   * - Kali Linux 2026.3 (X11-Desktop)
+     - ✔
+     - ✔
+     - ✔
+     - ✘
+   * - Ubuntu 26.10 (Desktop)
+     - ✔
+     - ✔
+     - ✘
+     - ✘
 
 .. note::
 
-   * Für die Treiberinstallation ist am Raspberry Pi eine Netzwerkverbindung nötig.
-   * Nur die unten aufgeführten Systeme sind geprüft. Bei anderen Versionen funktioniert der Bildschirm möglicherweise nicht, oder Touch und Rotation verhalten sich anders.
-   * Nicht aufgeführte Systeme (zum Beispiel RetroPie) werden vom aktuellen Treiber nicht unterstützt.
+   * Andere Systeme und Versionen wurden nicht getestet. Funktioniert der Bildschirm bei Ihnen nicht, senden Sie uns System- und Kernelversion – siehe :doc:`/faq`.
+   * Der Raspberry Pi benötigt während der Treiberinstallation eine Netzwerkverbindung.
 
-Unterstützte Boards
--------------------
+Welches System soll ich nehmen?
+-------------------------------
 
-.. list-table::
-   :header-rows: 1
-   :widths: 35 15 50
-
-   * - Board
-     - Support
-     - Hinweise
-   * - Raspberry Pi 5
-     - ✔
-     - Empfohlen
-   * - Raspberry Pi 4 Model B
-     - ✔
-     - Empfohlen
-   * - Raspberry Pi 3B / 3B+
-     - ✔
-     - Geprüft mit Raspberry Pi OS Bookworm
-   * - Raspberry Pi Zero 2 W
-     - ✔
-     - Geprüft mit Raspberry Pi OS Trixie; eine 40-polige Stiftleiste muss aufgelötet werden
-   * - Raspberry Pi Zero (Original) / Pi 1 / Pi 2
-     - ✘
-     - Nicht offiziell unterstützt
-
-Geprüfte Systeme
-----------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 30 18 18 34
-
-   * - Betriebssystem
-     - Kernel
-     - Geprüft auf
-     - Hinweise
-   * - Raspberry Pi OS Bookworm 64-bit (Debian 12)
-     - 6.12.109
-     - Pi 4 / Pi 3
-     - Geprüft
-   * - Raspberry Pi OS Trixie 64-bit (Debian 13)
-     - 6.18.50
-     - Pi Zero 2 W
-     - Geprüft
-   * - Raspberry Pi OS Trixie Lite (ohne Desktop)
-     - 6.18.50
-     - —
-     - Geprüft; nur Konsolenausgabe, Rotation wird in ``config.txt`` gesetzt
-   * - Kali Linux 2026.3 (X11-Desktop)
-     - 6.12.34
-     - —
-     - Geprüft; fbdev-Einzelbildschirmmodus
-   * - Ubuntu 26.10 for Raspberry Pi
-     - 7.3.0-1003-raspi
-     - —
-     - Unterstützt seit Treiber v1.0.8
+* **Zum ersten Mal mit dem Raspberry Pi?** Nehmen Sie **Raspberry Pi OS Trixie Desktop (64 Bit)**. Die ganze Anleitung ist auf dieses System abgestimmt.
+* **Sie brauchen ein sehr schlankes System ohne Desktop?** Nehmen Sie **Trixie Lite**. Der Bildschirm zeigt dann die Konsole.
+* **Ubuntu- oder Kali-Nutzer?** Ubuntu Desktop läuft auf Raspberry Pi 5 und 4B; Kali auch auf dem 3B / 3B+, aber nicht auf dem Zero 2 W. Unter Kali kann immer nur ein Bildschirm verwendet werden.
 
 Nächste Schritte
 ----------------
 
-* Hardware vorbereiten: :doc:`get_started/need_components`
-* System installieren: :doc:`get_started/install_os`
+* Hardware vorbereiten: :doc:`/get_started/need_components`
+* System installieren: :doc:`/get_started/install_os`
 * Treiber installieren: :ref:`install_driver`
